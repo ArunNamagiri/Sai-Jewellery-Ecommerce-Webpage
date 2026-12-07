@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sai Jewellery Store
 
 Full-stack jewellery store application with a React/Vite frontend and Node.js/Express backend using PostgreSQL/Supabase.
@@ -143,3 +144,6 @@ See [CASHFREE-PAYMENTS-SETUP.md](./CASHFREE-PAYMENTS-SETUP.md) for sandbox crede
 - `/classic` keeps the previous storefront. `/admin` is unchanged.
 - Checkout offers Cashfree online payment and "request order, pay at store". See `CASHFREE-PAYMENTS-SETUP.md`.
 - The frontend build needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` set, otherwise the bundler removes the app code.
+=======
+# Sai-Jewellery-Ecommerce-Webpage
+>>>>>>> 85c912ba26c0f467cdc3e596f1ca14c08d364639
