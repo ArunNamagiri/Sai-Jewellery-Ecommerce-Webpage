@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+.auth-page{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);background:#f8f5ef;color:#241d18;font-family:'DM Sans',sans-serif;overflow:hidden}
+.auth-visual{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:clamp(42px,8vw,124px);color:#fff9ef;background:#28111a}
+.auth-visual:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(35,12,20,.94),rgba(54,19,31,.76) 55%,rgba(35,12,20,.48)),url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1500&q=88') center/cover;animation:authImageDrift 18s ease-in-out infinite alternate}
+.auth-visual:after{content:"";position:absolute;inset:22px;z-index:-1;border:1px solid rgba(220,190,133,.35);pointer-events:none}
+.auth-brand-mark{width:70px;height:70px;display:grid;place-items:center;border:1px solid #d6b77c;border-radius:50%;color:#e3c98f;font:400 23px 'Playfair Display',serif;letter-spacing:2px;animation:authFade .9s both}
+.auth-kicker,.auth-eyebrow{margin:36px 0 16px;color:#ddc28c;font-size:10px;font-weight:700;letter-spacing:3.2px}
+.auth-visual h1{max-width:650px;margin:0;color:#fff9ef;font:400 clamp(48px,6vw,88px)/1.03 'Playfair Display',Georgia,serif;letter-spacing:-2px;animation:authRise .9s .12s both}
+.auth-visual-copy{max-width:460px;margin-top:26px;color:#e4d8cc;font-size:15px;line-height:1.9;animation:authRise .9s .24s both}
+.auth-visual-footer{position:absolute;bottom:54px;left:clamp(42px,8vw,124px);color:#dfc38b;font-size:9px;letter-spacing:2.2px}
+.auth-visual-footer span{padding:0 12px}
+.auth-panel{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(34px,6vw,94px);background:#f8f5ef}
+.auth-back{align-self:flex-start;color:#6e574b;text-decoration:none;font-size:12px;letter-spacing:.03em;transition:color .2s}
+.auth-back:hover{color:#9a7544}
+.auth-card{width:100%;max-width:460px;margin:auto;animation:authRise .8s .1s both}
+.auth-card .auth-eyebrow{display:block;margin:0 0 18px}
+.auth-card h2{margin:0;color:#2d1b1c;font:400 clamp(36px,3.4vw,52px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:-1.2px}
+.auth-description{margin:18px 0 38px;color:#82776d;font-size:14px;line-height:1.85}
+.google-signin-button{width:100%;min-height:60px;display:flex;align-items:center;justify-content:center;gap:14px;border:1px solid #d9cfc0;border-radius:2px;background:#fffdf9;color:#342b25;font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 10px 30px rgba(44,27,18,.045);cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s}
+.google-signin-button:hover{transform:translateY(-3px);border-color:#b99a62;box-shadow:0 18px 36px rgba(44,27,18,.1)}
+.google-signin-button:disabled{opacity:.65;cursor:wait}
+.google-g{font-family:Arial,sans-serif;font-size:21px;font-weight:700;color:#4285f4}
+.auth-terms{margin:22px 0;color:#a09589;font-size:10px;line-height:1.7;text-align:center}
+.auth-switch{margin-top:36px;padding-top:26px;border-top:1px solid #e3dbcf;color:#81766c;text-align:center;font-size:12px}
+.auth-switch a{color:#7b3947;font-weight:700;text-decoration:none;border-bottom:1px solid #b99a62;padding-bottom:2px}
+.auth-error{margin-top:16px;color:#b42318;font-size:13px}
+.auth-help{color:#a09589;text-align:center;font-size:11px;letter-spacing:.02em}
+@keyframes authRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes authFade{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes authImageDrift{from{transform:scale(1)}to{transform:scale(1.09)}}
+@media(max-width:850px){.auth-page{grid-template-columns:1fr}.auth-visual{min-height:360px;padding:42px}.auth-visual h1{font-size:clamp(46px,9vw,68px)}.auth-visual-copy{font-size:13px}.auth-visual-footer{display:none}.auth-panel{min-height:500px;padding:38px 28px}.auth-card h2{font-size:38px}}
+@media(max-width:480px){.auth-visual{min-height:300px;padding:34px 26px}.auth-visual:after{inset:12px}.auth-brand-mark{width:52px;height:52px;font-size:17px}.auth-kicker{margin-top:24px;font-size:9px}.auth-visual h1{font-size:42px}.auth-panel{min-height:470px;padding:30px 22px}}
+@media(prefers-reduced-motion:reduce){.auth-visual:before,.auth-brand-mark,.auth-visual h1,.auth-visual-copy,.auth-card{animation:none!important}.google-signin-button{transition:none}}

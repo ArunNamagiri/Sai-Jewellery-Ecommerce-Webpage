@@ -1,0 +1,370 @@
+
+/*
+ * Sai Jewellery Store — responsive layout layer
+ * Breakpoints: wide desktop, laptop/tablet, mobile and compact phones.
+ * Keeps the existing burgundy/champagne theme and avoids changing business logic.
+ */
+:root {
+  color-scheme: light;
+  --sai-gutter: clamp(14px, 3.2vw, 48px);
+  --sai-content-width: 1440px;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body, #root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: clip;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img, video, canvas, svg {
+  max-width: 100%;
+}
+
+img, video {
+  height: auto;
+}
+
+button, input, select, textarea {
+  max-width: 100%;
+  font: inherit;
+}
+
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+input, select, textarea {
+  min-width: 0;
+}
+
+.store-app {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.store-app > header {
+  width: 100%;
+  gap: 16px !important;
+  padding-inline: var(--sai-gutter) !important;
+}
+
+.store-app > header nav {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.8vw, 25px) !important;
+}
+
+.store-app main {
+  width: min(100% - (2 * var(--sai-gutter)), var(--sai-content-width)) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+.store-app main > * {
+  min-width: 0;
+}
+
+.store-app section,
+.store-app article,
+.store-app form {
+  min-width: 0;
+}
+
+.store-app [style*="grid-template-columns"],
+#root [style*="grid-template-columns"] {
+  min-width: 0;
+}
+
+.store-app input,
+.store-app select,
+.store-app textarea {
+  width: 100%;
+  min-height: 44px;
+}
+
+.store-app button {
+  min-height: 42px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.store-app table,
+#root table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.store-app th,
+.store-app td,
+#root th,
+#root td {
+  overflow-wrap: anywhere;
+}
+
+.store-app a {
+  overflow-wrap: anywhere;
+}
+
+/* Admin screens and tables */
+#root > div {
+  min-width: 0;
+}
+
+#root header {
+  min-width: 0;
+}
+
+#root header nav {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+#root main {
+  min-width: 0;
+  width: min(100% - 2 * var(--sai-gutter), 1440px);
+  margin-inline: auto !important;
+}
+
+#root form {
+  min-width: 0;
+}
+
+#root input,
+#root select,
+#root textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+#root table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#root th, #root td {
+  white-space: normal;
+}
+
+/* Large desktops and laptops */
+@media (min-width: 1440px) {
+  .store-app main {
+    width: min(100% - 96px, 1440px) !important;
+  }
+}
+
+/* Tablets, small laptops and landscape tablets */
+@media (max-width: 1024px) {
+  :root { --sai-gutter: 24px; }
+
+  .store-app > header {
+    align-items: flex-start !important;
+    flex-direction: column;
+  }
+
+  .store-app > header nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .store-app main {
+    margin-block: 28px !important;
+  }
+
+  .store-app [style*="grid-template-columns"],
+  #root [style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Phones and portrait tablets */
+@media (max-width: 700px) {
+  :root { --sai-gutter: 16px; }
+
+  html { font-size: 16px; }
+
+  .store-app > header {
+    padding: 16px var(--sai-gutter) !important;
+    gap: 12px !important;
+  }
+
+  .store-app > header > div:first-child {
+    width: 100%;
+  }
+
+  .store-app > header nav {
+    display: flex !important;
+    gap: 8px 14px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .store-app > header nav > * {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .store-app main {
+    width: calc(100% - 2 * var(--sai-gutter)) !important;
+    margin-block: 20px !important;
+  }
+
+  .store-app [style*="grid-template-columns"],
+  #root [style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .store-app [style*="padding: 55px"],
+  .store-app [style*="padding: 50px"],
+  .store-app [style*="padding: 45px"] {
+    padding: 24px !important;
+  }
+
+  .store-app [style*="gap: 35px"],
+  .store-app [style*="gap: 30px"] {
+    gap: 20px !important;
+  }
+
+  #root header {
+    padding: 16px var(--sai-gutter) !important;
+    align-items: flex-start !important;
+  }
+
+  #root header nav {
+    width: 100%;
+    gap: 10px 14px !important;
+    overflow-wrap: anywhere;
+  }
+
+  #root main {
+    width: calc(100% - 2 * var(--sai-gutter)) !important;
+    padding-inline: 0 !important;
+    margin-block: 22px !important;
+  }
+
+  #root button,
+  #root input,
+  #root select,
+  #root textarea {
+    min-height: 44px;
+  }
+
+  .auth-page {
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .auth-visual,
+  .auth-panel {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .auth-panel {
+    padding: 28px var(--sai-gutter) !important;
+  }
+}
+
+/* Compact phones */
+@media (max-width: 390px) {
+  :root { --sai-gutter: 12px; }
+
+  .store-app > header {
+    padding: 14px var(--sai-gutter) !important;
+  }
+
+  .store-app > header nav {
+    gap: 6px 10px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .store-app main {
+    width: calc(100% - 2 * var(--sai-gutter)) !important;
+  }
+
+  .store-app [style*="padding: 24px"] {
+    padding: 16px !important;
+  }
+
+  #root header nav {
+    gap: 8px 10px !important;
+    font-size: 0.82rem;
+  }
+
+  .auth-visual {
+    padding: 28px 20px !important;
+  }
+
+  .auth-panel {
+    padding: 24px 16px !important;
+  }
+}
+
+/* Very narrow devices */
+@media (max-width: 340px) {
+  html { font-size: 15px; }
+
+  .store-app > header nav {
+    gap: 4px 8px !important;
+    font-size: 0.76rem !important;
+  }
+
+  .store-app main,
+  #root main {
+    width: calc(100% - 20px) !important;
+  }
+}
+
+/* iOS safe areas and notch devices */
+@supports (padding: max(0px)) {
+  .store-app > header {
+    padding-left: max(var(--sai-gutter), env(safe-area-inset-left)) !important;
+    padding-right: max(var(--sai-gutter), env(safe-area-inset-right)) !important;
+  }
+
+  .store-app main {
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+
+  .auth-page {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Respect accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Landscape phones: avoid oversized hero sections */
+@media (max-width: 900px) and (orientation: landscape) {
+  .auth-visual { min-height: 220px !important; }
+  .auth-panel { min-height: auto !important; }
+}

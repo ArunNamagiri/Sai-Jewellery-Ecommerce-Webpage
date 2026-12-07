@@ -1,0 +1,436 @@
+/* ========================================
+   AI JEWELLERY STORE
+   Application Responsive Styles
+======================================== */
+
+/* Main application */
+.app {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Main content */
+main {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* All images responsive */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Form elements */
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+/* Prevent long text from breaking layout */
+* {
+  max-width: 100%;
+}
+
+/* ========================================
+   WELCOME PAGE
+======================================== */
+
+.welcome-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px 20px;
+
+  background: #fbf7ef;
+
+  box-sizing: border-box;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 760px;
+
+  padding: 50px;
+
+  background: #fffaf0;
+
+  border: 1px solid #d8d1c4;
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 35px rgba(75, 16, 32, 0.08);
+
+  box-sizing: border-box;
+}
+
+/* Welcome heading */
+.welcome-title {
+  color: #4b1020;
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 42px;
+  line-height: 1.15;
+
+  margin: 0 0 14px;
+}
+
+/* Subtitle */
+.welcome-subtitle {
+  color: #5f655f;
+  font-size: 17px;
+
+  margin-bottom: 36px;
+}
+
+/* Labels */
+.welcome-card label {
+  display: block;
+
+  color: #4b1020;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  text-align: left;
+
+  margin-bottom: 9px;
+}
+
+/* Inputs */
+.welcome-card input {
+  width: 100%;
+  min-height: 58px;
+
+  padding: 14px 18px;
+
+  color: #4b1020 !important;
+  background: #fffaf0 !important;
+
+  border: 1px solid #c8c2b6;
+  border-radius: 12px;
+
+  outline: none;
+
+  font-size: 17px;
+
+  box-sizing: border-box;
+}
+
+.welcome-card input:focus {
+  border-color: #b08d57;
+
+  box-shadow:
+    0 0 0 3px rgba(176, 141, 87, 0.12);
+}
+
+.welcome-card input::placeholder {
+  color: #77746d !important;
+  opacity: 1 !important;
+}
+
+/* ========================================
+   MOBILE NUMBER
+======================================== */
+
+.mobile-input {
+  width: 100%;
+
+  display: flex;
+
+  overflow: hidden;
+
+  background: #fffaf0;
+
+  border: 1px solid #c8c2b6;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+.country-code {
+  min-width: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #4b1020;
+
+  background: #f2eee5;
+
+  border-right: 1px solid #c8c2b6;
+
+  flex-shrink: 0;
+}
+
+.mobile-input input {
+  min-width: 0;
+
+  border: none !important;
+
+  background: transparent !important;
+
+  box-shadow: none !important;
+}
+
+/* ========================================
+   CONTINUE BUTTON
+======================================== */
+
+.continue-button {
+  width: 100%;
+
+  min-height: 58px;
+
+  margin-top: 24px;
+
+  color: #ffffff !important;
+  background: #4b1020 !important;
+
+  border: none;
+  border-radius: 11px;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.continue-button:hover {
+  background: #6a1a2d !important;
+}
+
+.continue-button:active {
+  transform: translateY(1px);
+}
+
+/* ========================================
+   SECURITY MESSAGE
+======================================== */
+
+.security-message {
+  margin-top: 24px;
+
+  color: #6b706b;
+
+  font-size: 14px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 768px) {
+
+  .welcome-page {
+    padding: 20px 16px;
+  }
+
+  .welcome-card {
+    max-width: 620px;
+
+    padding: 36px 28px;
+  }
+
+  .welcome-title {
+    font-size: 36px;
+  }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+
+  .welcome-page {
+    padding: 12px;
+  }
+
+  .welcome-card {
+    width: 100%;
+
+    padding: 28px 18px;
+
+    border-radius: 15px;
+  }
+
+  .welcome-title {
+    font-size: 30px;
+  }
+
+  .welcome-subtitle {
+    font-size: 14px;
+
+    margin-bottom: 28px;
+  }
+
+  .welcome-card input {
+    min-height: 54px;
+
+    padding: 13px 14px;
+
+    font-size: 16px;
+  }
+
+  .country-code {
+    min-width: 68px;
+  }
+
+  .continue-button {
+    min-height: 54px;
+
+    font-size: 16px;
+  }
+
+  .security-message {
+    font-size: 12px;
+  }
+
+}
+
+/* ========================================
+   SMALL PHONE
+======================================== */
+
+@media (max-width: 360px) {
+
+  .welcome-page {
+    padding: 8px;
+  }
+
+  .welcome-card {
+    padding: 22px 14px;
+  }
+
+  .welcome-title {
+    font-size: 27px;
+  }
+
+  .country-code {
+    min-width: 62px;
+  }
+
+}
+
+/* Sai Jewellery premium burgundy + champagne theme */
+.store-app { background: #fbf7ef !important; color: #3d1723 !important; }
+.store-app > header { background: linear-gradient(110deg,#350d1b,#641c32) !important; box-shadow: 0 8px 30px rgba(54,12,28,.12); }
+.store-app > header nav span { transition: color .18s ease; }
+.store-app > header nav span:hover { color: #e3c58c !important; }
+.store-app main { max-width: 1380px !important; }
+.store-app button { transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.store-app button:hover { filter: brightness(1.04); }
+.store-app button:focus-visible, .store-app input:focus-visible, .store-app select:focus-visible { outline: 3px solid rgba(190,151,86,.38); outline-offset: 2px; }
+@media (max-width: 720px) { .store-app > header { padding: 18px 20px !important; } .store-app main { margin-top: 22px !important; padding: 0 14px !important; } }
+
+
+/* =========================================================
+   SAI ATELIER — LUXURY EDITORIAL DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+  --sai-ink: #201b17;
+  --sai-wine: #3a1421;
+  --sai-wine-deep: #260d17;
+  --sai-gold: #b99a62;
+  --sai-gold-light: #e3d0a5;
+  --sai-ivory: #f8f5ef;
+  --sai-paper: #fffdf8;
+  --sai-muted: #82786e;
+  --sai-line: rgba(67,49,36,.14);
+}
+html { scroll-behavior:smooth; }
+body { background:var(--sai-ivory); color:var(--sai-ink); }
+.store-app { background:var(--sai-ivory)!important; color:var(--sai-ink)!important; font-family:'DM Sans',sans-serif!important; }
+.store-app > div:first-child { background:#201a16!important; color:#e8ddc8!important; font-size:10px!important; letter-spacing:.09em!important; padding:9px 20px!important; }
+.sai-header { position:sticky; top:0; z-index:30; min-height:82px; padding:15px clamp(20px,5vw,76px)!important; background:rgba(43,15,25,.97)!important; backdrop-filter:blur(18px); border-bottom:1px solid rgba(210,183,129,.22); box-shadow:0 12px 35px rgba(26,10,15,.12); }
+.sai-header > div:first-child > div:first-child { width:48px!important;height:48px!important;border-color:var(--sai-gold)!important;color:var(--sai-gold)!important;font-size:17px!important; }
+.sai-header h2 { color:#fffaf1!important;font-family:'Playfair Display',serif!important;font-size:21px!important;letter-spacing:.01em; }
+.sai-header nav { gap:clamp(13px,2.3vw,34px)!important; }
+.sai-header nav span { color:#f5eee4; font-size:12px; letter-spacing:.035em; transition:color .25s ease; }
+.sai-header nav span:hover { color:var(--sai-gold-light)!important; }
+.sai-header nav button { background:var(--sai-gold)!important;border:1px solid #d8bd87!important;border-radius:2px!important;padding:12px 24px!important;letter-spacing:.04em; transition:all .25s ease!important; }
+.sai-header nav button:hover { background:#e5d1a4!important; transform:translateY(-2px); box-shadow:0 8px 22px #12080b55; }
+.store-app main { max-width:1500px!important; margin:0 auto!important; padding:0 clamp(18px,4.2vw,64px)!important; }
+.sai-hero { position:relative; isolation:isolate; min-height:min(690px,calc(100svh - 115px)); display:grid; grid-template-columns:1.02fr .98fr; align-items:center; gap:clamp(20px,5vw,76px); overflow:hidden; margin:0 calc(clamp(18px,4.2vw,64px)*-1) 88px; padding:clamp(54px,7vw,104px) clamp(24px,7vw,110px); background:linear-gradient(110deg,#f4eee3 0%,#f8f5ee 57%,#e9dfcf 100%); }
+.sai-hero-copy { position:relative; z-index:2; max-width:650px; animation:saiRise .9s cubic-bezier(.2,.7,.2,1) both; }
+.sai-overline { display:inline-flex; align-items:center; gap:13px; color:#987747; font-size:10px; font-weight:700; letter-spacing:.27em; }
+.sai-overline:before { content:""; width:30px;height:1px;background:var(--sai-gold); }
+.sai-hero h1 { margin:26px 0 22px!important; color:#241e18!important; font-family:'Playfair Display',Georgia,serif!important; font-size:clamp(54px,7vw,104px)!important; font-weight:400!important; letter-spacing:-.055em!important; line-height:.98!important; }
+.sai-hero h1 em { color:#8a6840; font-weight:400; }
+.sai-hero-copy > p { max-width:440px; color:#766d62; font-size:15px; line-height:1.9; }
+.sai-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:26px; margin-top:36px; }
+.sai-button-primary { display:inline-flex; align-items:center; gap:28px; min-height:55px; padding:0 24px; border:1px solid var(--sai-wine); border-radius:1px; background:var(--sai-wine); color:#fffaf1; font-size:11px; font-weight:600; letter-spacing:.08em; cursor:pointer; transition:all .3s ease; }
+.sai-button-primary:hover { background:#5a2636; transform:translateY(-3px); box-shadow:0 12px 25px #3a14212b; }
+.sai-button-primary span { color:var(--sai-gold-light);font-size:17px; }
+.sai-button-link { padding:12px 0; border:0; border-bottom:1px solid #b9a27c; background:transparent; color:#4b4036; font-size:11px; letter-spacing:.06em; cursor:pointer; }
+.sai-button-link span { margin-left:12px;color:#947443; }
+.sai-hero-note { display:flex; align-items:center; gap:13px; margin-top:68px; color:#8b7e6d; font-size:9px; letter-spacing:.2em; }
+.sai-note-line { width:42px;height:1px;background:#b99a62; }
+.sai-hero-art { position:relative; z-index:1; min-height:490px; height:min(58vw,590px); overflow:hidden; background:#241d17; box-shadow:22px 22px 0 rgba(180,151,100,.22); animation:saiArtIn 1.2s .12s both; }
+.sai-hero-art:before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 48%,rgba(17,10,8,.65)),url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1400&q=88') center 45%/cover; transform:scale(1.03); animation:saiKenBurns 16s ease-in-out infinite alternate; }
+.sai-art-frame { position:absolute; inset:18px; border:1px solid rgba(236,213,164,.45); pointer-events:none; }
+.sai-art-caption { position:absolute; left:38px; bottom:42px; display:grid; gap:9px; color:#fff8e9; }
+.sai-art-caption span { color:#e2c995; font-size:9px; letter-spacing:.25em; }
+.sai-art-caption strong { font:400 clamp(22px,2.4vw,34px)/1.2 'Playfair Display',serif; }
+.sai-art-index { position:absolute; right:38px; bottom:46px; color:#fff7e9; font-size:11px; letter-spacing:.15em; }
+.sai-art-index i { color:#d5b87e; font-style:normal; padding:0 7px; }
+.sai-hero-watermark { position:absolute; right:37%; bottom:-.32em; z-index:0; color:rgba(68,43,25,.035); font:italic 400 clamp(180px,27vw,400px)/1 'Playfair Display',serif; pointer-events:none; }
+#jewellery-collection { padding-top:14px!important; scroll-margin-top:110px; }
+#jewellery-collection > p { color:#987747!important; letter-spacing:.24em!important; }
+#jewellery-collection h1 { font-family:'Playfair Display',serif!important; font-size:clamp(34px,4vw,54px)!important; color:#2b211b!important; }
+.store-app main form { background:#fffdf8!important; border:1px solid var(--sai-line)!important; border-radius:2px!important; box-shadow:0 12px 36px rgba(49,34,22,.045); }
+.store-app main form input,.store-app main form select { border-radius:1px!important; border:1px solid #d8cfc0!important; background:#fffdf9!important; }
+.store-app main form button { background:var(--sai-wine)!important;border-radius:1px!important;letter-spacing:.06em; }
+.store-app main [style*="grid-template-columns: repeat(auto-fill"] > div { border:1px solid rgba(81,61,40,.13)!important; border-radius:2px!important; background:#fffdf8!important; padding:14px!important; box-shadow:0 8px 26px rgba(43,29,18,.035); transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease; animation:saiFadeUp .7s both; }
+.store-app main [style*="grid-template-columns: repeat(auto-fill"] > div:hover { transform:translateY(-7px);box-shadow:0 22px 44px rgba(43,29,18,.12); }
+.store-app main [style*="grid-template-columns: repeat(auto-fill"] > div img { transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+.store-app main [style*="grid-template-columns: repeat(auto-fill"] > div:hover img { transform:scale(1.045); }
+.store-app main button:not(.sai-button-primary):not(.sai-button-link) { transition:filter .2s ease,transform .2s ease; }
+.store-app main button:not(:disabled):hover { filter:brightness(1.08); }
+@keyframes saiRise { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes saiArtIn { from{opacity:0;clip-path:inset(0 0 0 12%);transform:translateY(20px)} to{opacity:1;clip-path:inset(0);transform:translateY(0)} }
+@keyframes saiKenBurns { from{transform:scale(1.03)} to{transform:scale(1.13)} }
+@keyframes saiFadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@media(max-width:900px) {
+ .sai-hero { min-height:auto; grid-template-columns:1fr; gap:34px; padding:62px 28px; }
+ .sai-hero-art { min-height:430px;height:58vw; }
+ .sai-hero-note { margin-top:42px; }
+ .sai-hero-watermark { right:4%; }
+}
+@media(max-width:700px) {
+ .sai-header { position:relative; padding:15px 18px!important; }
+ .sai-header nav { justify-content:flex-start!important; }
+ .sai-hero { margin:0 -16px 52px; padding:52px 22px 38px; }
+ .sai-hero h1 { font-size:clamp(48px,13vw,72px)!important; }
+ .sai-hero-art { min-height:380px;height:105vw;max-height:500px; }
+ .sai-art-caption { left:26px;bottom:30px; }
+ .sai-hero-note { margin-top:40px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .sai-hero-copy,.sai-hero-art,.sai-hero-art:before,.store-app main [style*="grid-template-columns: repeat(auto-fill"] > div { animation:none!important; }
+ .store-app main [style*="grid-template-columns: repeat(auto-fill"] > div,.store-app main [style*="grid-template-columns: repeat(auto-fill"] > div img { transition:none!important; }
+}
