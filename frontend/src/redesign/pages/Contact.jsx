@@ -84,7 +84,7 @@ export default function Contact() {
           ) : (
             <form onSubmit={submit} className="form">
               <label>Name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={150} autoComplete="name" /></label>
-              <label>Mobile number<input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" /></label>
+              <label>Mobile number<input value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^0-9+\s-]/g, ""))} inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" /></label>
               <div className="chips" aria-label="Quick topics">
                 {TOPICS.map((t) => <button type="button" key={t} className="chip" onClick={() => setMessage(t)}>{t}</button>)}
               </div>
