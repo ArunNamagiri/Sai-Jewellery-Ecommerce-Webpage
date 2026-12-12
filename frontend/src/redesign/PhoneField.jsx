@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import {
   getCountries,
@@ -11,16 +10,14 @@ const DEFAULT_COUNTRY = "IN";
 const COUNTRIES = getCountries()
   .map((iso) => ({
     iso,
-    name:
-      new Intl.DisplayNames(["en"], { type: "region" }).of(iso) ||
-      iso,
+    name: new Intl.DisplayNames(["en"], { type: "region" }).of(iso) || iso,
     code: `+${getCountryCallingCode(iso)}`,
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
 function getFlag(iso) {
   return String.fromCodePoint(
-    ...[...iso].map((char) => 127397 + char.charCodeAt(0))
+    ...[...iso].map((char) => 127397 + char.charCodeAt(0)),
   );
 }
 
@@ -74,9 +71,7 @@ export default function PhoneField({ value = "", onChange }) {
 
     setState({ country: iso, national });
 
-    onChange?.(
-      national ? `${selectedCountry.code}${national}` : ""
-    );
+    onChange?.(national ? `${selectedCountry.code}${national}` : "");
   };
 
   return (
@@ -172,9 +167,7 @@ export default function PhoneField({ value = "", onChange }) {
         <select
           className="sai-country-select"
           value={state.country}
-          onChange={(e) =>
-            update(e.target.value, state.national)
-          }
+          onChange={(e) => update(e.target.value, state.national)}
           aria-label="Select country calling code"
         >
           {COUNTRIES.map((c) => (
@@ -188,17 +181,11 @@ export default function PhoneField({ value = "", onChange }) {
           className="sai-phone-input"
           type="tel"
           value={state.national}
-          onChange={(e) =>
-            update(state.country, e.target.value)
-          }
+          onChange={(e) => update(state.country, e.target.value)}
           inputMode="numeric"
           autoComplete="tel-national"
           maxLength={15}
-          placeholder={
-            state.country === "IN"
-              ? "98765 43210"
-              : "Mobile number"
-          }
+          placeholder={state.country === "IN" ? "98765 43210" : "Mobile number"}
           aria-label="Mobile number"
         />
       </div>
