@@ -187,7 +187,7 @@ export default function Cart() {
           ) : (
             <div className="form">
               <label>Name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
-              <label>Mobile number<input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" /></label>
+              <label>Mobile number<PhoneField value={phone} onChange={setPhone} /></label>
               {error && <div className="alert" role="alert">{error}</div>}
               <div className="payment-choice-group" role="group" aria-label="Choose payment method">
                 <p className="payment-choice-heading">Choose how you want to pay</p>
