@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
+import "flag-icons/css/flag-icons.min.css";
 import {
   getCountries,
   getCountryCallingCode,
@@ -7,19 +8,17 @@ import {
 
 const DEFAULT_COUNTRY = "IN";
 
+const displayNames = new Intl.DisplayNames(["en"], {
+  type: "region",
+});
+
 const COUNTRIES = getCountries()
   .map((iso) => ({
     iso,
-    name: new Intl.DisplayNames(["en"], { type: "region" }).of(iso) || iso,
+    name: displayNames.of(iso) || iso,
     code: `+${getCountryCallingCode(iso)}`,
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
-
-function getFlag(iso) {
-  return String.fromCodePoint(
-    ...[...iso].map((char) => 127397 + char.charCodeAt(0)),
-  );
-}
 
 function parseValue(value) {
   if (!value) {
@@ -43,10 +42,18 @@ function parseValue(value) {
 
 export default function PhoneField({ value = "", onChange }) {
   const [state, setState] = useState(() => parseValue(value));
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+
+  const dropdownRef = useRef(null);
 
   const country =
     COUNTRIES.find((c) => c.iso === state.country) ||
     COUNTRIES.find((c) => c.iso === DEFAULT_COUNTRY);
+
+  const filteredCountries = COUNTRIES.filter((c) =>
+    `${c.name} ${c.code} ${c.iso}`.toLowerCase().includes(search.toLowerCase()),
+  );
 
   useEffect(() => {
     const incoming = parseValue(value);
@@ -63,6 +70,22 @@ export default function PhoneField({ value = "", onChange }) {
     });
   }, [value]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpen(false);
+        setSearch("");
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   const update = (iso, raw) => {
     const selectedCountry = COUNTRIES.find((c) => c.iso === iso);
     if (!selectedCountry) return;
@@ -72,6 +95,12 @@ export default function PhoneField({ value = "", onChange }) {
     setState({ country: iso, national });
 
     onChange?.(national ? `${selectedCountry.code}${national}` : "");
+  };
+
+  const selectCountry = (iso) => {
+    update(iso, state.national);
+    setOpen(false);
+    setSearch("");
   };
 
   return (
@@ -84,43 +113,130 @@ export default function PhoneField({ value = "", onChange }) {
           width: 100%;
         }
 
-        .sai-country-select {
-          appearance: none;
-          -webkit-appearance: none;
+        .sai-country-container {
+          position: relative;
           flex: 0 0 105px;
           width: 105px;
+        }
+
+        .sai-country-button {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 7px;
+          width: 100%;
           height: 48px;
-          padding: 0 27px 0 12px;
+          padding: 0 11px;
           border: 1px solid #ded3bd;
           border-radius: 12px;
-          background-color: #faf9f6;
+          background: #faf9f6;
           color: #581d30;
           font-size: 14px;
           font-weight: 600;
           cursor: pointer;
-          outline: none;
           box-sizing: border-box;
-
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23581d30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-          background-repeat: no-repeat;
-          background-position: right 8px center;
           transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .sai-country-select:hover,
-        .sai-country-select:focus {
+        .sai-country-button:hover,
+        .sai-country-button:focus {
           border-color: #b89a62;
-        }
-
-        .sai-country-select:focus,
-        .sai-phone-input:focus {
+          outline: none;
           box-shadow: 0 0 0 3px rgba(184,154,98,0.12);
         }
 
-        .sai-country-select option {
+        .sai-country-button .fi {
+          width: 21px;
+          height: 15px;
+          border-radius: 2px;
+          flex-shrink: 0;
+        }
+
+        .sai-country-code {
+          flex: 1;
+          text-align: left;
+          white-space: nowrap;
+        }
+
+        .sai-country-arrow {
+          font-size: 11px;
+          color: #581d30;
+        }
+
+        .sai-country-dropdown {
+          position: absolute;
+          top: calc(100% + 6px);
+          left: 0;
+          width: 300px;
+          max-width: calc(100vw - 32px);
+          max-height: 300px;
+          background: #fff;
+          border: 1px solid #ded3bd;
+          border-radius: 12px;
+          box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+          z-index: 99999;
+          overflow: hidden;
+          box-sizing: border-box;
+        }
+        .sai-country-search {
+          width: 100%;
+          height: 42px;
+          padding: 0 12px;
+          border: none;
+          border-bottom: 1px solid #eee7dc;
+          outline: none;
+          font-size: 14px;
+          color: #581d30;
+          box-sizing: border-box;
+        }
+
+        .sai-country-list {
+          max-height: 230px;
+          overflow-y: auto;
+        }
+
+       .sai-country-option {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          width: 100%;
+          min-height: 42px;
+          padding: 9px 12px;
+          border: none;
           background: #fff;
           color: #581d30;
+          text-align: left;
           font-size: 14px;
+          cursor: pointer;
+          box-sizing: border-box;
+        }
+
+        .sai-country-option:hover {
+          background: #faf6ee;
+        }
+
+        .sai-country-option.active {
+          background: #f4eee3;
+          font-weight: 600;
+        }
+
+        .sai-country-option .fi {
+          width: 22px;
+          height: 16px;
+          border-radius: 2px;
+          flex-shrink: 0;
+        }
+
+        .sai-country-option-name {
+          flex: 1;
+          min-width: 0;
+          white-space: nowrap;
+          overflow: visible;
+          text-overflow: clip;
+        }
+
+        .sai-country-option-code {
+          color: #806b53;
         }
 
         .sai-phone-input {
@@ -141,42 +257,97 @@ export default function PhoneField({ value = "", onChange }) {
 
         .sai-phone-input::placeholder {
           color: #99958e;
-          opacity: 1;
         }
 
         .sai-phone-input:focus {
           border-color: #b89a62;
+          box-shadow: 0 0 0 3px rgba(184,154,98,0.12);
         }
 
         @media (max-width: 480px) {
-          .sai-country-select {
+          .sai-country-container {
             flex-basis: 98px;
             width: 98px;
+          }
+
+          .sai-country-button,
+          .sai-phone-input {
             height: 46px;
-            font-size: 13px;
+          }
+
+          .sai-country-dropdown {
+            width: 260px;
           }
 
           .sai-phone-input {
-            height: 46px;
             font-size: 14px;
           }
         }
       `}</style>
 
       <div className="sai-phone-wrapper">
-        <select
-          className="sai-country-select"
-          value={state.country}
-          onChange={(e) => update(e.target.value, state.national)}
-          aria-label="Select country calling code"
-        >
-          {COUNTRIES.map((c) => (
-            <option key={c.iso} value={c.iso}>
-              {getFlag(c.iso)} {c.code}
-            </option>
-          ))}
-        </select>
+        {/* Custom country dropdown */}
+        <div className="sai-country-container" ref={dropdownRef}>
+          <button
+            type="button"
+            className="sai-country-button"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-expanded={open}
+            aria-label="Select country calling code"
+          >
+            <span
+              className={`fi fi-${state.country.toLowerCase()}`}
+              aria-hidden="true"
+            />
 
+            <span className="sai-country-code">{country.code}</span>
+
+            <span className="sai-country-arrow">{open ? "▲" : "▼"}</span>
+          </button>
+
+          {open && (
+            <div className="sai-country-dropdown">
+              <input
+                type="text"
+                className="sai-country-search"
+                placeholder="Search country or code..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                autoFocus
+              />
+
+              <div className="sai-country-list">
+                {filteredCountries.map((c) => (
+                  <button
+                    type="button"
+                    key={c.iso}
+                    className={`sai-country-option ${
+                      state.country === c.iso ? "active" : ""
+                    }`}
+                    onClick={() => selectCountry(c.iso)}
+                  >
+                    <span
+                      className={`fi fi-${c.iso.toLowerCase()}`}
+                      aria-hidden="true"
+                    />
+
+                    <span className="sai-country-option-name">{c.name}</span>
+
+                    <span className="sai-country-option-code">{c.code}</span>
+                  </button>
+                ))}
+
+                {filteredCountries.length === 0 && (
+                  <div style={{ padding: 14, color: "#888" }}>
+                    No country found.
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Phone number input */}
         <input
           className="sai-phone-input"
           type="tel"
