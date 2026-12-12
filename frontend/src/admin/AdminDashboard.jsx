@@ -220,14 +220,20 @@ function ProductsTab({ apiUrl, authHeaders }) {
     fetch(`${apiUrl}/api/admin/making-charge`, { headers: authHeaders })
       .then((response) => response.json())
       .then((data) => {
-        if (data.success) setDefaultMakingCharge(Number(data.default_making_charge_per_gram));
+        if (data.success)
+          setDefaultMakingCharge(Number(data.default_making_charge_per_gram));
       })
-      .catch((error) => console.error("Unable to load default making charge", error));
+      .catch((error) =>
+        console.error("Unable to load default making charge", error),
+      );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const openAddForm = () => {
-    setForm({ ...EMPTY_FORM, making_charge_per_gram: String(defaultMakingCharge) });
+    setForm({
+      ...EMPTY_FORM,
+      making_charge_per_gram: String(defaultMakingCharge),
+    });
     setExistingImages([]);
     setFiles([]);
     setError("");
@@ -245,10 +251,14 @@ function ProductsTab({ apiUrl, authHeaders }) {
       making_charges: product.making_charges ?? "",
       making_charge_mode: product.making_charge_mode || "fixed",
       making_charge_per_gram: product.making_charge_per_gram ?? "500",
-      uses_default_making_charge: String(product.uses_default_making_charge ?? false),
+      uses_default_making_charge: String(
+        product.uses_default_making_charge ?? false,
+      ),
       stone_price: product.stone_price ?? "",
       in_stock: String(product.in_stock ?? 1),
-      stock_quantity: String(product.stock_quantity ?? (product.in_stock ? 1 : 0)),
+      stock_quantity: String(
+        product.stock_quantity ?? (product.in_stock ? 1 : 0),
+      ),
       sku: product.sku || "",
       craftsmanship_type: product.craftsmanship_type || "machine_made",
       availability_type: product.availability_type || "ready_stock",
@@ -308,7 +318,10 @@ function ProductsTab({ apiUrl, authHeaders }) {
       body.append("making_charges", form.making_charges || 0);
       body.append("making_charge_mode", form.making_charge_mode);
       body.append("making_charge_per_gram", form.making_charge_per_gram || 500);
-      body.append("uses_default_making_charge", form.uses_default_making_charge);
+      body.append(
+        "uses_default_making_charge",
+        form.uses_default_making_charge,
+      );
       body.append("stone_price", form.stone_price || 0);
       body.append("stock_quantity", form.stock_quantity || 0);
       body.append("in_stock", Number(form.stock_quantity || 0) > 0 ? 1 : 0);
@@ -363,7 +376,8 @@ function ProductsTab({ apiUrl, authHeaders }) {
         body,
       });
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || "Import failed");
+      if (!response.ok || !data.success)
+        throw new Error(data.message || "Import failed");
       setImportMessage(data.message);
       setImportFile(null);
       await loadProducts();
@@ -402,19 +416,62 @@ function ProductsTab({ apiUrl, authHeaders }) {
         </button>
       </div>
 
-      <section style={{ background: "#fff", border: "1px solid #e2dacd", borderRadius: "10px", padding: "18px", marginBottom: "22px" }}>
+      <section
+        style={{
+          background: "#fff",
+          border: "1px solid #e2dacd",
+          borderRadius: "10px",
+          padding: "18px",
+          marginBottom: "22px",
+        }}
+      >
         <strong>Bulk catalogue import</strong>
         <p style={{ color: "#666", fontSize: "0.85rem", margin: "6px 0 12px" }}>
-          Import up to 250 products per CSV file. Excel workbooks should be saved as CSV UTF-8 first.
+          Import up to 250 products per CSV file. Excel workbooks should be
+          saved as CSV UTF-8 first.
         </p>
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
-          <input type="file" accept=".csv,text/csv" onChange={(e) => setImportFile(e.target.files?.[0] || null)} />
-          <button type="button" disabled={!importFile || importing} onClick={handleBulkImport} style={secondaryButtonStyle}>
+        <div
+          style={{
+            display: "flex",
+            gap: "12px",
+            flexWrap: "wrap",
+            alignItems: "center",
+          }}
+        >
+          <input
+            type="file"
+            accept=".csv,text/csv"
+            onChange={(e) => setImportFile(e.target.files?.[0] || null)}
+          />
+          <button
+            type="button"
+            disabled={!importFile || importing}
+            onClick={handleBulkImport}
+            style={secondaryButtonStyle}
+          >
             {importing ? "Importing..." : "Import CSV"}
           </button>
-          <a href="/catalogue-import-template.csv" download style={{ color: "#7b1e32" }}>Download CSV template</a>
+          <a
+            href="/catalogue-import-template.csv"
+            download
+            style={{ color: "#7b1e32" }}
+          >
+            Download CSV template
+          </a>
         </div>
-        {importMessage && <p role="status" style={{ marginBottom: 0, color: importMessage.includes("successfully") ? "#176b2c" : "#b42318" }}>{importMessage}</p>}
+        {importMessage && (
+          <p
+            role="status"
+            style={{
+              marginBottom: 0,
+              color: importMessage.includes("successfully")
+                ? "#176b2c"
+                : "#b42318",
+            }}
+          >
+            {importMessage}
+          </p>
+        )}
       </section>
 
       {showForm && (
@@ -517,11 +574,14 @@ function ProductsTab({ apiUrl, authHeaders }) {
               <select
                 style={inputStyle}
                 value={form.making_charge_mode}
-                onChange={(e) => setForm({
-                  ...form,
-                  making_charge_mode: e.target.value,
-                  uses_default_making_charge: e.target.value === "fixed" ? "false" : "true",
-                })}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    making_charge_mode: e.target.value,
+                    uses_default_making_charge:
+                      e.target.value === "fixed" ? "false" : "true",
+                  })
+                }
               >
                 <option value="per_gram">Per gram</option>
                 <option value="fixed">Fixed amount (legacy)</option>
@@ -535,7 +595,12 @@ function ProductsTab({ apiUrl, authHeaders }) {
                   <select
                     style={inputStyle}
                     value={form.uses_default_making_charge}
-                    onChange={(e) => setForm({ ...form, uses_default_making_charge: e.target.value })}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        uses_default_making_charge: e.target.value,
+                      })
+                    }
                   >
                     <option value="true">Use store default</option>
                     <option value="false">Custom product rate</option>
@@ -550,7 +615,12 @@ function ProductsTab({ apiUrl, authHeaders }) {
                     style={inputStyle}
                     value={form.making_charge_per_gram}
                     disabled={form.uses_default_making_charge === "true"}
-                    onChange={(e) => setForm({ ...form, making_charge_per_gram: e.target.value })}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        making_charge_per_gram: e.target.value,
+                      })
+                    }
                   />
                 </div>
               </>
@@ -563,21 +633,31 @@ function ProductsTab({ apiUrl, authHeaders }) {
                   step="0.01"
                   style={inputStyle}
                   value={form.making_charges}
-                  onChange={(e) => setForm({ ...form, making_charges: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, making_charges: e.target.value })
+                  }
                 />
               </div>
             )}
 
             <div>
               <label style={labelStyle}>SKU (optional)</label>
-              <input style={inputStyle} value={form.sku}
-                onChange={(e) => setForm({ ...form, sku: e.target.value })} />
+              <input
+                style={inputStyle}
+                value={form.sku}
+                onChange={(e) => setForm({ ...form, sku: e.target.value })}
+              />
             </div>
 
             <div>
               <label style={labelStyle}>CRAFTSMANSHIP</label>
-              <select style={inputStyle} value={form.craftsmanship_type}
-                onChange={(e) => setForm({ ...form, craftsmanship_type: e.target.value })}>
+              <select
+                style={inputStyle}
+                value={form.craftsmanship_type}
+                onChange={(e) =>
+                  setForm({ ...form, craftsmanship_type: e.target.value })
+                }
+              >
                 <option value="handmade">Handmade</option>
                 <option value="machine_made">Machine-made</option>
               </select>
@@ -585,24 +665,43 @@ function ProductsTab({ apiUrl, authHeaders }) {
 
             <div>
               <label style={labelStyle}>AVAILABILITY</label>
-              <select style={inputStyle} value={form.availability_type}
-                onChange={(e) => setForm({ ...form, availability_type: e.target.value })}>
+              <select
+                style={inputStyle}
+                value={form.availability_type}
+                onChange={(e) =>
+                  setForm({ ...form, availability_type: e.target.value })
+                }
+              >
                 <option value="ready_stock">Ready stock</option>
-                <option value="custom_order">Custom-designed / made to order</option>
+                <option value="custom_order">
+                  Custom-designed / made to order
+                </option>
               </select>
             </div>
 
             <div>
               <label style={labelStyle}>STOCK QUANTITY</label>
-              <input type="number" min="0" step="1" style={inputStyle}
+              <input
+                type="number"
+                min="0"
+                step="1"
+                style={inputStyle}
                 value={form.stock_quantity}
-                onChange={(e) => setForm({ ...form, stock_quantity: e.target.value })} />
+                onChange={(e) =>
+                  setForm({ ...form, stock_quantity: e.target.value })
+                }
+              />
             </div>
 
             <div>
               <label style={labelStyle}>CATALOGUE SAMPLE?</label>
-              <select style={inputStyle} value={form.is_sample}
-                onChange={(e) => setForm({ ...form, is_sample: e.target.value })}>
+              <select
+                style={inputStyle}
+                value={form.is_sample}
+                onChange={(e) =>
+                  setForm({ ...form, is_sample: e.target.value })
+                }
+              >
                 <option value="false">No — actual product</option>
                 <option value="true">Yes — sample / reference only</option>
               </select>
@@ -782,10 +881,17 @@ function ProductsTab({ apiUrl, authHeaders }) {
                   {p.category}
                 </span>
                 <div style={{ fontSize: "0.75rem", color: "#888" }}>
-                  {p.weight_grams}g • Qty: {p.stock_quantity ?? (p.in_stock ? 1 : 0)} •
-                  {p.craftsmanship_type === "handmade" ? " Handmade" : " Machine-made"} •
-                  {p.availability_type === "custom_order" ? " Custom order" : " Ready stock"}
-                  {p.is_sample ? " • SAMPLE" : ""} • {p.images?.length || 0} photo(s)
+                  {p.weight_grams}g • Qty:{" "}
+                  {p.stock_quantity ?? (p.in_stock ? 1 : 0)} •
+                  {p.craftsmanship_type === "handmade"
+                    ? " Handmade"
+                    : " Machine-made"}{" "}
+                  •
+                  {p.availability_type === "custom_order"
+                    ? " Custom order"
+                    : " Ready stock"}
+                  {p.is_sample ? " • SAMPLE" : ""} • {p.images?.length || 0}{" "}
+                  photo(s)
                 </div>
               </div>
 
@@ -822,9 +928,12 @@ function OrdersTab({ apiUrl, authHeaders }) {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch(`${apiUrl}/api/admin/orders`, { headers: authHeaders });
+      const response = await fetch(`${apiUrl}/api/admin/orders`, {
+        headers: authHeaders,
+      });
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || "Unable to load orders");
+      if (!response.ok || !data.success)
+        throw new Error(data.message || "Unable to load orders");
       setOrders(data.orders || []);
     } catch (err) {
       setError(err.message);
@@ -846,7 +955,8 @@ function OrdersTab({ apiUrl, authHeaders }) {
         body: JSON.stringify({ status }),
       });
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || "Unable to update order");
+      if (!response.ok || !data.success)
+        throw new Error(data.message || "Unable to update order");
       await loadOrders();
     } catch (err) {
       setError(err.message);
@@ -855,13 +965,17 @@ function OrdersTab({ apiUrl, authHeaders }) {
 
   const updatePaymentStatus = async (id, payment_status) => {
     try {
-      const response = await fetch(`${apiUrl}/api/admin/orders/${id}/payment-status`, {
-        method: "PATCH",
-        headers: { ...authHeaders, "Content-Type": "application/json" },
-        body: JSON.stringify({ payment_status }),
-      });
+      const response = await fetch(
+        `${apiUrl}/api/admin/orders/${id}/payment-status`,
+        {
+          method: "PATCH",
+          headers: { ...authHeaders, "Content-Type": "application/json" },
+          body: JSON.stringify({ payment_status }),
+        },
+      );
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || "Unable to update payment status");
+      if (!response.ok || !data.success)
+        throw new Error(data.message || "Unable to update payment status");
       await loadOrders();
     } catch (err) {
       setError(err.message);
@@ -870,37 +984,114 @@ function OrdersTab({ apiUrl, authHeaders }) {
 
   return (
     <section>
-      <h3 style={{ fontFamily: "serif", fontWeight: "normal" }}>Customer Orders</h3>
-      {error && <p role="alert" style={{ color: "#b42318" }}>{error}</p>}
-      {loading ? <p>Loading orders...</p> : orders.length === 0 ? <p>No customer orders yet.</p> : (
+      <h3 style={{ fontFamily: "serif", fontWeight: "normal" }}>
+        Customer Orders
+      </h3>
+      {error && (
+        <p role="alert" style={{ color: "#b42318" }}>
+          {error}
+        </p>
+      )}
+      {loading ? (
+        <p>Loading orders...</p>
+      ) : orders.length === 0 ? (
+        <p>No customer orders yet.</p>
+      ) : (
         <div style={{ display: "grid", gap: "14px" }}>
           {orders.map((order) => (
-            <article key={order.id} style={{ background: "#fff", border: "1px solid #e2dacd", borderRadius: "10px", padding: "18px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
-                <strong>Order #{order.id} — ₹{Number(order.total_amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</strong>
+            <article
+              key={order.id}
+              style={{
+                background: "#fff",
+                border: "1px solid #e2dacd",
+                borderRadius: "10px",
+                padding: "18px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  flexWrap: "wrap",
+                }}
+              >
+                <strong>
+                  Order #{order.id} — ₹
+                  {Number(order.total_amount).toLocaleString("en-IN", {
+                    minimumFractionDigits: 2,
+                  })}
+                </strong>
                 <div style={{ display: "grid", gap: "7px", minWidth: "190px" }}>
-                  <label style={{ ...labelStyle, marginBottom: 0 }}>Order / delivery status</label>
-                  <select aria-label={`Order ${order.id} delivery status`} value={order.status}
-                    onChange={(event) => updateStatus(order.id, event.target.value)} style={inputStyle}>
-                    {[{ value: "requested", label: "Placed / Requested" }, { value: "confirmed", label: "Confirmed" }, { value: "processing", label: "Processing" }, { value: "shipped", label: "Shipped" }, { value: "delivered", label: "Delivered" }, { value: "cancelled", label: "Cancelled" }].map((status) => <option key={status.value} value={status.value}>{status.label}</option>)}
+                  <label style={{ ...labelStyle, marginBottom: 0 }}>
+                    Order / delivery status
+                  </label>
+                  <select
+                    aria-label={`Order ${order.id} delivery status`}
+                    value={order.status}
+                    onChange={(event) =>
+                      updateStatus(order.id, event.target.value)
+                    }
+                    style={inputStyle}
+                  >
+                    {[
+                      { value: "requested", label: "Placed / Requested" },
+                      { value: "confirmed", label: "Confirmed" },
+                      { value: "processing", label: "Processing" },
+                      { value: "shipped", label: "Shipped" },
+                      { value: "delivered", label: "Delivered" },
+                      { value: "cancelled", label: "Cancelled" },
+                    ].map((status) => (
+                      <option key={status.value} value={status.value}>
+                        {status.label}
+                      </option>
+                    ))}
                   </select>
-                  <label style={{ ...labelStyle, marginBottom: 0 }}>Payment status</label>
-                  <select aria-label={`Order ${order.id} payment status`} value={order.payment_status || "unpaid"}
-                    onChange={(event) => updatePaymentStatus(order.id, event.target.value)} style={inputStyle}>
-                    {["unpaid", "pending", "paid", "failed", "refunded"].map((status) => <option key={status} value={status}>{status.charAt(0).toUpperCase() + status.slice(1)}</option>)}
+                  <label style={{ ...labelStyle, marginBottom: 0 }}>
+                    Payment status
+                  </label>
+                  <select
+                    aria-label={`Order ${order.id} payment status`}
+                    value={order.payment_status || "unpaid"}
+                    onChange={(event) =>
+                      updatePaymentStatus(order.id, event.target.value)
+                    }
+                    style={inputStyle}
+                  >
+                    {["unpaid", "pending", "paid", "failed", "refunded"].map(
+                      (status) => (
+                        <option key={status} value={status}>
+                          {status.charAt(0).toUpperCase() + status.slice(1)}
+                        </option>
+                      ),
+                    )}
                   </select>
                 </div>
               </div>
               <p style={{ color: "#666", fontSize: "0.85rem" }}>
-                {order.customer_name} · {order.customer_phone} · {order.customer_email || "No email"}
+                {order.customer_name} · {order.customer_phone} ·{" "}
+                {order.customer_email || "No email"}
               </p>
               <ul style={{ paddingLeft: "20px", color: "#555" }}>
                 {(order.items || []).map((item, index) => (
-                  <li key={`${order.id}-${index}`}>{item.name} × {item.quantity} — ₹{Number(item.line_total).toLocaleString("en-IN")}</li>
+                  <li key={`${order.id}-${index}`}>
+                    {item.name} × {item.quantity} — ₹
+                    {Number(item.line_total).toLocaleString("en-IN")}
+                  </li>
                 ))}
               </ul>
-              {Number(order.discount_amount || 0) > 0 && <p style={{ color: "#16803c", fontSize: "0.82rem" }}>Coupon {order.coupon_code}: −₹{Number(order.discount_amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</p>}
-              <small style={{ color: "#888" }}>Payment: {order.payment_status} · Order placed: {new Date(order.created_at).toLocaleString("en-IN")}</small>
+              {Number(order.discount_amount || 0) > 0 && (
+                <p style={{ color: "#16803c", fontSize: "0.82rem" }}>
+                  Coupon {order.coupon_code}: −₹
+                  {Number(order.discount_amount).toLocaleString("en-IN", {
+                    minimumFractionDigits: 2,
+                  })}
+                </p>
+              )}
+              <small style={{ color: "#888" }}>
+                Payment: {order.payment_status} · Order placed:{" "}
+                {new Date(order.created_at).toLocaleString("en-IN")}
+              </small>
             </article>
           ))}
         </div>
@@ -923,7 +1114,8 @@ function MakingChargeTab({ apiUrl, authHeaders }) {
     fetch(`${apiUrl}/api/admin/making-charge`, { headers: authHeaders })
       .then(async (response) => {
         const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.message || "Unable to load setting");
+        if (!response.ok || !data.success)
+          throw new Error(data.message || "Unable to load setting");
         setRate(String(data.default_making_charge_per_gram));
       })
       .catch((error) => setMessage(error.message))
@@ -942,8 +1134,11 @@ function MakingChargeTab({ apiUrl, authHeaders }) {
         body: JSON.stringify({ default_making_charge_per_gram: Number(rate) }),
       });
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || "Unable to save setting");
-      setMessage(`Default rate saved. ${data.updated_following_products} products using the default were updated.`);
+      if (!response.ok || !data.success)
+        throw new Error(data.message || "Unable to save setting");
+      setMessage(
+        `Default rate saved. ${data.updated_following_products} products using the default were updated.`,
+      );
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -953,21 +1148,27 @@ function MakingChargeTab({ apiUrl, authHeaders }) {
 
   const applyToAll = async () => {
     const confirmed = window.confirm(
-      "This will replace every product's current making-charge mode and rate with the store default. Individual custom rates and legacy fixed charges will be overwritten. Continue?"
+      "This will replace every product's current making-charge mode and rate with the store default. Individual custom rates and legacy fixed charges will be overwritten. Continue?",
     );
     if (!confirmed) return;
 
     setSaving(true);
     setMessage("");
     try {
-      const response = await fetch(`${apiUrl}/api/admin/making-charge/apply-all`, {
-        method: "PUT",
-        headers: { ...authHeaders, "Content-Type": "application/json" },
-        body: JSON.stringify({ confirm: true }),
-      });
+      const response = await fetch(
+        `${apiUrl}/api/admin/making-charge/apply-all`,
+        {
+          method: "PUT",
+          headers: { ...authHeaders, "Content-Type": "application/json" },
+          body: JSON.stringify({ confirm: true }),
+        },
+      );
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || "Unable to apply rate");
-      setMessage(`₹${data.applied_rate}/g applied to ${data.updated_products} products.`);
+      if (!response.ok || !data.success)
+        throw new Error(data.message || "Unable to apply rate");
+      setMessage(
+        `₹${data.applied_rate}/g applied to ${data.updated_products} products.`,
+      );
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -976,10 +1177,22 @@ function MakingChargeTab({ apiUrl, authHeaders }) {
   };
 
   return (
-    <section style={{ maxWidth: "720px", background: "#fff", border: "1px solid #e2dacd", borderRadius: "10px", padding: "26px" }}>
-      <h3 style={{ marginTop: 0, fontFamily: "serif", fontWeight: "normal" }}>Default Making Charge</h3>
+    <section
+      style={{
+        maxWidth: "720px",
+        background: "#fff",
+        border: "1px solid #e2dacd",
+        borderRadius: "10px",
+        padding: "26px",
+      }}
+    >
+      <h3 style={{ marginTop: 0, fontFamily: "serif", fontWeight: "normal" }}>
+        Default Making Charge
+      </h3>
       <p style={{ color: "#666", lineHeight: 1.6 }}>
-        This rate applies to gold and silver products marked “Use store default”. Product-specific custom rates remain unchanged when you save the default.
+        This rate applies to gold and silver products marked “Use store
+        default”. Product-specific custom rates remain unchanged when you save
+        the default.
       </p>
       <form onSubmit={saveRate}>
         <label style={labelStyle}>DEFAULT MAKING CHARGE (₹ / GRAM)</label>
@@ -993,18 +1206,55 @@ function MakingChargeTab({ apiUrl, authHeaders }) {
           onChange={(event) => setRate(event.target.value)}
           disabled={loading || saving}
         />
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px" }}>
-          <button type="submit" disabled={loading || saving} style={primaryButtonStyle}>
+        <div
+          style={{
+            display: "flex",
+            gap: "12px",
+            flexWrap: "wrap",
+            marginTop: "16px",
+          }}
+        >
+          <button
+            type="submit"
+            disabled={loading || saving}
+            style={primaryButtonStyle}
+          >
             {saving ? "Saving..." : "Save default rate"}
           </button>
-          <button type="button" disabled={loading || saving} onClick={applyToAll} style={dangerButtonStyle}>
+          <button
+            type="button"
+            disabled={loading || saving}
+            onClick={applyToAll}
+            style={dangerButtonStyle}
+          >
             Apply to all products
           </button>
         </div>
       </form>
-      {message && <p role="status" style={{ marginBottom: 0, marginTop: "16px", color: message.toLowerCase().includes("unable") ? "#b42318" : "#176b2c" }}>{message}</p>}
-      <p style={{ color: "#888", fontSize: "0.8rem", marginBottom: 0, marginTop: "18px" }}>
-        “Apply to all products” is a separate destructive action and requires confirmation.
+      {message && (
+        <p
+          role="status"
+          style={{
+            marginBottom: 0,
+            marginTop: "16px",
+            color: message.toLowerCase().includes("unable")
+              ? "#b42318"
+              : "#176b2c",
+          }}
+        >
+          {message}
+        </p>
+      )}
+      <p
+        style={{
+          color: "#888",
+          fontSize: "0.8rem",
+          marginBottom: 0,
+          marginTop: "18px",
+        }}
+      >
+        “Apply to all products” is a separate destructive action and requires
+        confirmation.
       </p>
     </section>
   );
@@ -1079,7 +1329,10 @@ function EnquiriesTab({ apiUrl, authHeaders }) {
   };
 
   const whatsappUrl = (phone, name, message) => {
-    const digits = String(phone || "").replace(/\D/g, "");
+    const raw = String(phone || "")
+      .replace(/\D/g, "")
+      .replace(/^0+/, "");
+    const digits = raw.length === 10 ? `91${raw}` : raw;
     const text = `Hello ${name || ""},\n\nThank you for contacting Sai Jewellery.\n\nYour enquiry:\n${message || ""}\n\nWe will assist you shortly.`;
     return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
   };
@@ -1253,16 +1506,26 @@ function EnquiriesTab({ apiUrl, authHeaders }) {
   );
 }
 
-
 // ============================================================
 // COUPON MANAGEMENT
 // ============================================================
 function CouponsTab({ apiUrl, authHeaders }) {
   const blank = {
-    code: "", description: "", discount_type: "percentage", discount_value: "10",
-    max_discount: "", min_order_amount: "0", usage_limit: "", per_customer_limit: "1",
-    first_order_only: false, applicable_metal: "all", applicable_categories: [],
-    allow_cod: true, starts_at: "", expires_at: "", is_active: true,
+    code: "",
+    description: "",
+    discount_type: "percentage",
+    discount_value: "10",
+    max_discount: "",
+    min_order_amount: "0",
+    usage_limit: "",
+    per_customer_limit: "1",
+    first_order_only: false,
+    applicable_metal: "all",
+    applicable_categories: [],
+    allow_cod: true,
+    starts_at: "",
+    expires_at: "",
+    is_active: true,
   };
   const [coupons, setCoupons] = useState([]);
   const [form, setForm] = useState(blank);
@@ -1279,112 +1542,630 @@ function CouponsTab({ apiUrl, authHeaders }) {
   const load = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${apiUrl}/api/admin/coupons`, { headers: authHeaders });
+      const res = await fetch(`${apiUrl}/api/admin/coupons`, {
+        headers: authHeaders,
+      });
       const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.message || "Unable to load coupons");
+      if (!res.ok || !data.success)
+        throw new Error(data.message || "Unable to load coupons");
       setCoupons(data.coupons || []);
-    } catch (error) { setMessage(error.message); }
-    finally { setLoading(false); }
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setLoading(false);
+    }
   };
-  useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    load();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const update = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+  const update = (key, value) =>
+    setForm((current) => ({ ...current, [key]: value }));
   const submit = async (event) => {
-    event.preventDefault(); setSaving(true); setMessage("");
+    event.preventDefault();
+    setSaving(true);
+    setMessage("");
     try {
-      const payload = { ...form, code: form.code.trim().toUpperCase(), discount_value: Number(form.discount_value), max_discount: form.max_discount === "" ? null : Number(form.max_discount), min_order_amount: Number(form.min_order_amount), usage_limit: form.usage_limit === "" ? null : Number(form.usage_limit), per_customer_limit: Number(form.per_customer_limit), starts_at: form.starts_at ? new Date(form.starts_at).toISOString() : null, expires_at: form.expires_at ? new Date(form.expires_at).toISOString() : null };
-      const res = await fetch(`${apiUrl}/api/admin/coupons${editing ? `/${editing}` : ""}`, { method: editing ? "PUT" : "POST", headers: { ...authHeaders, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const payload = {
+        ...form,
+        code: form.code.trim().toUpperCase(),
+        discount_value: Number(form.discount_value),
+        max_discount:
+          form.max_discount === "" ? null : Number(form.max_discount),
+        min_order_amount: Number(form.min_order_amount),
+        usage_limit: form.usage_limit === "" ? null : Number(form.usage_limit),
+        per_customer_limit: Number(form.per_customer_limit),
+        starts_at: form.starts_at
+          ? new Date(form.starts_at).toISOString()
+          : null,
+        expires_at: form.expires_at
+          ? new Date(form.expires_at).toISOString()
+          : null,
+      };
+      const res = await fetch(
+        `${apiUrl}/api/admin/coupons${editing ? `/${editing}` : ""}`,
+        {
+          method: editing ? "PUT" : "POST",
+          headers: { ...authHeaders, "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+      );
       const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.message || "Unable to save coupon");
-      setForm(blank); setEditing(null); setMessage(editing ? "Coupon updated." : "Coupon created."); await load();
-    } catch (error) { setMessage(error.message); }
-    finally { setSaving(false); }
+      if (!res.ok || !data.success)
+        throw new Error(data.message || "Unable to save coupon");
+      setForm(blank);
+      setEditing(null);
+      setMessage(editing ? "Coupon updated." : "Coupon created.");
+      await load();
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setSaving(false);
+    }
   };
   const edit = (coupon) => {
     setEditing(coupon.id);
-    setForm({ ...blank, ...coupon, discount_value: String(coupon.discount_value), max_discount: coupon.max_discount == null ? "" : String(coupon.max_discount), min_order_amount: String(coupon.min_order_amount), usage_limit: coupon.usage_limit == null ? "" : String(coupon.usage_limit), per_customer_limit: String(coupon.per_customer_limit), applicable_categories: coupon.applicable_categories || [], starts_at: coupon.starts_at ? new Date(coupon.starts_at).toISOString().slice(0,16) : "", expires_at: coupon.expires_at ? new Date(coupon.expires_at).toISOString().slice(0,16) : "" });
+    setForm({
+      ...blank,
+      ...coupon,
+      discount_value: String(coupon.discount_value),
+      max_discount:
+        coupon.max_discount == null ? "" : String(coupon.max_discount),
+      min_order_amount: String(coupon.min_order_amount),
+      usage_limit: coupon.usage_limit == null ? "" : String(coupon.usage_limit),
+      per_customer_limit: String(coupon.per_customer_limit),
+      applicable_categories: coupon.applicable_categories || [],
+      starts_at: coupon.starts_at
+        ? new Date(coupon.starts_at).toISOString().slice(0, 16)
+        : "",
+      expires_at: coupon.expires_at
+        ? new Date(coupon.expires_at).toISOString().slice(0, 16)
+        : "",
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const status = async (coupon) => {
-    const res = await fetch(`${apiUrl}/api/admin/coupons/${coupon.id}/status`, { method: "PATCH", headers: { ...authHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ is_active: !coupon.is_active }) });
-    const data = await res.json(); if (!res.ok || !data.success) return setMessage(data.message || "Unable to change status"); await load();
+    const res = await fetch(`${apiUrl}/api/admin/coupons/${coupon.id}/status`, {
+      method: "PATCH",
+      headers: { ...authHeaders, "Content-Type": "application/json" },
+      body: JSON.stringify({ is_active: !coupon.is_active }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success)
+      return setMessage(data.message || "Unable to change status");
+    await load();
   };
   const remove = async (coupon) => {
     if (!window.confirm(`Delete coupon ${coupon.code}?`)) return;
-    const res = await fetch(`${apiUrl}/api/admin/coupons/${coupon.id}`, { method: "DELETE", headers: authHeaders });
-    const data = await res.json(); if (!res.ok || !data.success) return setMessage(data.message || "Unable to delete coupon"); await load();
+    const res = await fetch(`${apiUrl}/api/admin/coupons/${coupon.id}`, {
+      method: "DELETE",
+      headers: authHeaders,
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success)
+      return setMessage(data.message || "Unable to delete coupon");
+    await load();
   };
   const searchCustomers = async (value) => {
     setCustomerQuery(value);
-    if (value.trim().length < 2) { setCustomers([]); return; }
-    const res = await fetch(`${apiUrl}/api/admin/coupons/customers/search?q=${encodeURIComponent(value)}`, { headers: authHeaders });
-    const data = await res.json(); setCustomers(data.customers || []);
+    if (value.trim().length < 2) {
+      setCustomers([]);
+      return;
+    }
+    const res = await fetch(
+      `${apiUrl}/api/admin/coupons/customers/search?q=${encodeURIComponent(value)}`,
+      { headers: authHeaders },
+    );
+    const data = await res.json();
+    setCustomers(data.customers || []);
   };
   const loadAssignments = async (coupon) => {
-    if (!coupon) { setAssignments([]); return; }
-    const res = await fetch(`${apiUrl}/api/admin/coupons/${coupon.id}/assignments`, { headers: authHeaders });
-    const data = await res.json(); setAssignments(data.assignments || []);
+    if (!coupon) {
+      setAssignments([]);
+      return;
+    }
+    const res = await fetch(
+      `${apiUrl}/api/admin/coupons/${coupon.id}/assignments`,
+      { headers: authHeaders },
+    );
+    const data = await res.json();
+    setAssignments(data.assignments || []);
   };
   const revoke = async (customerId) => {
-    if (!selectedCoupon || !window.confirm("Revoke this customer's coupon assignment?")) return;
-    const res = await fetch(`${apiUrl}/api/admin/coupons/${selectedCoupon.id}/assign/${customerId}`, { method: "DELETE", headers: authHeaders });
+    if (
+      !selectedCoupon ||
+      !window.confirm("Revoke this customer's coupon assignment?")
+    )
+      return;
+    const res = await fetch(
+      `${apiUrl}/api/admin/coupons/${selectedCoupon.id}/assign/${customerId}`,
+      { method: "DELETE", headers: authHeaders },
+    );
     const data = await res.json();
-    if (!res.ok || !data.success) setMessage(data.message || "Unable to revoke assignment.");
-    else { setMessage("Coupon assignment revoked."); loadAssignments(selectedCoupon); }
+    if (!res.ok || !data.success)
+      setMessage(data.message || "Unable to revoke assignment.");
+    else {
+      setMessage("Coupon assignment revoked.");
+      loadAssignments(selectedCoupon);
+    }
   };
   const assign = async (customer) => {
     if (!selectedCoupon) return;
-    const res = await fetch(`${apiUrl}/api/admin/coupons/${selectedCoupon.id}/assign`, { method: "POST", headers: { ...authHeaders, "Content-Type": "application/json" }, body: JSON.stringify({ customer_id: customer.customer_id }) });
-    const data = await res.json(); setMessage(data.success ? `Coupon assigned to ${customer.customer_name}.` : data.message || "Assignment failed.");
+    const res = await fetch(
+      `${apiUrl}/api/admin/coupons/${selectedCoupon.id}/assign`,
+      {
+        method: "POST",
+        headers: { ...authHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({ customer_id: customer.customer_id }),
+      },
+    );
+    const data = await res.json();
+    setMessage(
+      data.success
+        ? `Coupon assigned to ${customer.customer_name}.`
+        : data.message || "Assignment failed.",
+    );
     if (data.success) loadAssignments(selectedCoupon);
   };
   const showHistory = async (coupon) => {
     setSelectedCoupon(coupon);
-    const res = await fetch(`${apiUrl}/api/admin/coupons/${coupon.id}/redemptions`, { headers: authHeaders });
-    const data = await res.json(); setRedemptions(data.redemptions || []);
+    const res = await fetch(
+      `${apiUrl}/api/admin/coupons/${coupon.id}/redemptions`,
+      { headers: authHeaders },
+    );
+    const data = await res.json();
+    setRedemptions(data.redemptions || []);
   };
-  const field = (label, key, type = "text", extra = {}) => <label style={{ display: "block", fontSize: "0.8rem", color: "#554", marginBottom: 12 }}>{label}<input type={type} value={form[key] ?? ""} onChange={(e) => update(key, e.target.value)} style={{ ...inputStyle, marginTop: 5 }} {...extra} /></label>;
+  const field = (label, key, type = "text", extra = {}) => (
+    <label
+      style={{
+        display: "block",
+        fontSize: "0.8rem",
+        color: "#554",
+        marginBottom: 12,
+      }}
+    >
+      {label}
+      <input
+        type={type}
+        value={form[key] ?? ""}
+        onChange={(e) => update(key, e.target.value)}
+        style={{ ...inputStyle, marginTop: 5 }}
+        {...extra}
+      />
+    </label>
+  );
 
-  return <div style={{ display: "grid", gap: 22 }}>
-    <section style={{ background: "#fff", border: "1px solid #e2dacd", borderRadius: 10, padding: 24 }}>
-      <h3 style={{ marginTop: 0, fontFamily: "serif", fontWeight: "normal" }}>{editing ? "Edit coupon" : "Create coupon"}</h3>
-      <form onSubmit={submit}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 12 }}>
-          {field("Coupon code", "code", "text", { required: true, maxLength: 50, placeholder: "WELCOME10" })}
-          {field("Description", "description")}
-          <label style={{ fontSize: "0.8rem" }}>Discount type<select value={form.discount_type} onChange={(e) => update("discount_type", e.target.value)} style={{ ...inputStyle, marginTop: 5 }}><option value="percentage">Percentage (%)</option><option value="fixed">Fixed amount (₹)</option></select></label>
-          {field("Discount value", "discount_value", "number", { min: "0.01", step: "0.01", required: true })}
-          {field("Maximum discount (₹, optional)", "max_discount", "number", { min: 0, step: "0.01" })}
-          {field("Minimum order (₹)", "min_order_amount", "number", { min: 0, step: "0.01" })}
-          {field("Total usage limit (blank = unlimited)", "usage_limit", "number", { min: 0, step: 1 })}
-          {field("Per-customer limit", "per_customer_limit", "number", { min: 1, step: 1, required: true })}
-          <label style={{ fontSize: "0.8rem" }}>Eligible metal<select value={form.applicable_metal} onChange={(e) => update("applicable_metal", e.target.value)} style={{ ...inputStyle, marginTop: 5 }}><option value="all">All metals</option><option value="gold">Gold only</option><option value="silver">Silver only</option></select></label>
-          {field("Starts at", "starts_at", "datetime-local")}
-          {field("Expires at", "expires_at", "datetime-local")}
-        </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "8px 0 18px", fontSize: "0.85rem" }}>
-          <label><input type="checkbox" checked={form.first_order_only} onChange={(e) => update("first_order_only", e.target.checked)} /> First order only</label>
-          <label><input type="checkbox" checked={form.allow_cod} onChange={(e) => update("allow_cod", e.target.checked)} /> Allow pay at store / COD</label>
-          <label><input type="checkbox" checked={form.is_active} onChange={(e) => update("is_active", e.target.checked)} /> Active</label>
-        </div>
-        <div style={{ marginBottom: 18 }}><strong style={{ fontSize: "0.8rem" }}>Eligible categories (leave all unchecked for all categories)</strong><div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 8 }}>{CATEGORIES.map((category) => <label key={category} style={{ fontSize: "0.8rem" }}><input type="checkbox" checked={form.applicable_categories.includes(category)} onChange={(e) => update("applicable_categories", e.target.checked ? [...form.applicable_categories, category] : form.applicable_categories.filter((x) => x !== category))} /> {category}</label>)}</div></div>
-        {message && <p style={{ color: message.includes("created") || message.includes("updated") || message.includes("assigned") ? "#16803c" : "#c53030", fontSize: "0.85rem" }}>{message}</p>}
-        <button type="submit" disabled={saving} style={primaryButtonStyle}>{saving ? "Saving..." : editing ? "Save changes" : "Create coupon"}</button>{editing && <button type="button" onClick={() => { setEditing(null); setForm(blank); }} style={{ ...secondaryButtonStyle, marginLeft: 8 }}>Cancel edit</button>}
-      </form>
-    </section>
-    <section style={{ background: "#fff", border: "1px solid #e2dacd", borderRadius: 10, padding: 24 }}>
-      <h3 style={{ marginTop: 0, fontFamily: "serif", fontWeight: "normal" }}>Coupons</h3>
-      {loading ? <p>Loading coupons...</p> : coupons.length === 0 ? <p>No coupons created yet.</p> : <div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem" }}><thead><tr>{["Code", "Discount", "Usage", "Redemptions", "Total discount", "Status", "Actions"].map(x => <th key={x} style={{ textAlign: "left", padding: 9, borderBottom: "1px solid #ddd" }}>{x}</th>)}</tr></thead><tbody>{coupons.map(c => <tr key={c.id}><td style={{ padding: 9, borderBottom: "1px solid #eee" }}><strong>{c.code}</strong><div style={{ color: "#888" }}>{c.description}</div></td><td style={{ padding: 9, borderBottom: "1px solid #eee" }}>{c.discount_type === "percentage" ? `${c.discount_value}%` : `₹${c.discount_value}`}</td><td style={{ padding: 9, borderBottom: "1px solid #eee" }}>{c.usage_count}{c.usage_limit == null ? " / ∞" : ` / ${c.usage_limit}`}</td><td style={{ padding: 9, borderBottom: "1px solid #eee" }}>{c.redemption_count}</td><td style={{ padding: 9, borderBottom: "1px solid #eee" }}>₹{Number(c.total_discount || 0).toLocaleString("en-IN")}</td><td style={{ padding: 9, borderBottom: "1px solid #eee" }}>{c.is_active ? "Active" : "Inactive"}</td><td style={{ padding: 9, borderBottom: "1px solid #eee", whiteSpace: "nowrap" }}><button onClick={() => edit(c)} style={secondaryButtonStyle}>Edit</button> <button onClick={() => status(c)} style={secondaryButtonStyle}>{c.is_active ? "Deactivate" : "Activate"}</button> <button onClick={() => showHistory(c)} style={secondaryButtonStyle}>History</button> <button onClick={() => remove(c)} style={dangerButtonStyle}>Delete</button></td></tr>)}</tbody></table></div>}
-    </section>
-    <section style={{ background: "#fff", border: "1px solid #e2dacd", borderRadius: 10, padding: 24 }}>
-      <h3 style={{ marginTop: 0, fontFamily: "serif", fontWeight: "normal" }}>Assign coupon to a customer</h3>
-      <label style={{ display: "block", maxWidth: 420 }}>Choose coupon<select value={selectedCoupon?.id || ""} onChange={(e) => { const c = coupons.find(x => String(x.id) === e.target.value); setSelectedCoupon(c || null); loadAssignments(c || null); }} style={{ ...inputStyle, marginTop: 5 }}><option value="">Select coupon</option>{coupons.map(c => <option key={c.id} value={c.id}>{c.code}</option>)}</select></label>
-      <label style={{ display: "block", maxWidth: 420, marginTop: 12 }}>Search customer by name, email or phone<input value={customerQuery} onChange={(e) => searchCustomers(e.target.value)} style={{ ...inputStyle, marginTop: 5 }} placeholder="Type at least 2 characters" /></label>
-      {customers.map(c => <div key={c.customer_id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "9px 0", borderBottom: "1px solid #eee", fontSize: "0.82rem" }}><span style={{ flex: 1 }}>{c.customer_name} · {c.customer_email || c.customer_phone}</span><button disabled={!selectedCoupon} onClick={() => assign(c)} style={secondaryButtonStyle}>Assign</button></div>)}
-      {assignments.length > 0 && <div style={{ marginTop: 18 }}><strong>Currently assigned customers</strong>{assignments.map(c => <div key={c.customer_id} style={{ display: "flex", gap: 10, alignItems: "center", padding: "9px 0", borderBottom: "1px solid #eee", fontSize: "0.82rem" }}><span style={{ flex: 1 }}>{c.customer_name || c.customer_id} · {c.customer_email || c.customer_phone || ""}</span><button onClick={() => revoke(c.customer_id)} style={dangerButtonStyle}>Revoke</button></div>)}</div>}
-    </section>
-    {selectedCoupon && <section style={{ background: "#fff", border: "1px solid #e2dacd", borderRadius: 10, padding: 24 }}><h3 style={{ marginTop: 0 }}>Redemption history — {selectedCoupon.code}</h3>{redemptions.length ? <div style={{ overflowX: "auto" }}><table style={{ width: "100%", fontSize: "0.82rem" }}><thead><tr><th align="left">Customer</th><th align="left">Order</th><th align="left">Discount</th><th align="left">Status</th><th align="left">Date</th></tr></thead><tbody>{redemptions.map(r => <tr key={r.id}><td>{r.customer_name || r.customer_id}<div>{r.customer_email}</div></td><td>#{r.order_id || "—"}</td><td>₹{Number(r.discount_amount).toLocaleString("en-IN")}</td><td>{r.status}</td><td>{new Date(r.redeemed_at).toLocaleString("en-IN")}</td></tr>)}</tbody></table></div> : <p>No redemptions yet.</p>}</section>}
-  </div>;
+  return (
+    <div style={{ display: "grid", gap: 22 }}>
+      <section
+        style={{
+          background: "#fff",
+          border: "1px solid #e2dacd",
+          borderRadius: 10,
+          padding: 24,
+        }}
+      >
+        <h3 style={{ marginTop: 0, fontFamily: "serif", fontWeight: "normal" }}>
+          {editing ? "Edit coupon" : "Create coupon"}
+        </h3>
+        <form onSubmit={submit}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))",
+              gap: 12,
+            }}
+          >
+            {field("Coupon code", "code", "text", {
+              required: true,
+              maxLength: 50,
+              placeholder: "WELCOME10",
+            })}
+            {field("Description", "description")}
+            <label style={{ fontSize: "0.8rem" }}>
+              Discount type
+              <select
+                value={form.discount_type}
+                onChange={(e) => update("discount_type", e.target.value)}
+                style={{ ...inputStyle, marginTop: 5 }}
+              >
+                <option value="percentage">Percentage (%)</option>
+                <option value="fixed">Fixed amount (₹)</option>
+              </select>
+            </label>
+            {field("Discount value", "discount_value", "number", {
+              min: "0.01",
+              step: "0.01",
+              required: true,
+            })}
+            {field("Maximum discount (₹, optional)", "max_discount", "number", {
+              min: 0,
+              step: "0.01",
+            })}
+            {field("Minimum order (₹)", "min_order_amount", "number", {
+              min: 0,
+              step: "0.01",
+            })}
+            {field(
+              "Total usage limit (blank = unlimited)",
+              "usage_limit",
+              "number",
+              { min: 0, step: 1 },
+            )}
+            {field("Per-customer limit", "per_customer_limit", "number", {
+              min: 1,
+              step: 1,
+              required: true,
+            })}
+            <label style={{ fontSize: "0.8rem" }}>
+              Eligible metal
+              <select
+                value={form.applicable_metal}
+                onChange={(e) => update("applicable_metal", e.target.value)}
+                style={{ ...inputStyle, marginTop: 5 }}
+              >
+                <option value="all">All metals</option>
+                <option value="gold">Gold only</option>
+                <option value="silver">Silver only</option>
+              </select>
+            </label>
+            {field("Starts at", "starts_at", "datetime-local")}
+            {field("Expires at", "expires_at", "datetime-local")}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 16,
+              margin: "8px 0 18px",
+              fontSize: "0.85rem",
+            }}
+          >
+            <label>
+              <input
+                type="checkbox"
+                checked={form.first_order_only}
+                onChange={(e) => update("first_order_only", e.target.checked)}
+              />{" "}
+              First order only
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={form.allow_cod}
+                onChange={(e) => update("allow_cod", e.target.checked)}
+              />{" "}
+              Allow pay at store / COD
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={form.is_active}
+                onChange={(e) => update("is_active", e.target.checked)}
+              />{" "}
+              Active
+            </label>
+          </div>
+          <div style={{ marginBottom: 18 }}>
+            <strong style={{ fontSize: "0.8rem" }}>
+              Eligible categories (leave all unchecked for all categories)
+            </strong>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 12,
+                marginTop: 8,
+              }}
+            >
+              {CATEGORIES.map((category) => (
+                <label key={category} style={{ fontSize: "0.8rem" }}>
+                  <input
+                    type="checkbox"
+                    checked={form.applicable_categories.includes(category)}
+                    onChange={(e) =>
+                      update(
+                        "applicable_categories",
+                        e.target.checked
+                          ? [...form.applicable_categories, category]
+                          : form.applicable_categories.filter(
+                              (x) => x !== category,
+                            ),
+                      )
+                    }
+                  />{" "}
+                  {category}
+                </label>
+              ))}
+            </div>
+          </div>
+          {message && (
+            <p
+              style={{
+                color:
+                  message.includes("created") ||
+                  message.includes("updated") ||
+                  message.includes("assigned")
+                    ? "#16803c"
+                    : "#c53030",
+                fontSize: "0.85rem",
+              }}
+            >
+              {message}
+            </p>
+          )}
+          <button type="submit" disabled={saving} style={primaryButtonStyle}>
+            {saving ? "Saving..." : editing ? "Save changes" : "Create coupon"}
+          </button>
+          {editing && (
+            <button
+              type="button"
+              onClick={() => {
+                setEditing(null);
+                setForm(blank);
+              }}
+              style={{ ...secondaryButtonStyle, marginLeft: 8 }}
+            >
+              Cancel edit
+            </button>
+          )}
+        </form>
+      </section>
+      <section
+        style={{
+          background: "#fff",
+          border: "1px solid #e2dacd",
+          borderRadius: 10,
+          padding: 24,
+        }}
+      >
+        <h3 style={{ marginTop: 0, fontFamily: "serif", fontWeight: "normal" }}>
+          Coupons
+        </h3>
+        {loading ? (
+          <p>Loading coupons...</p>
+        ) : coupons.length === 0 ? (
+          <p>No coupons created yet.</p>
+        ) : (
+          <div style={{ overflowX: "auto" }}>
+            <table
+              style={{
+                width: "100%",
+                borderCollapse: "collapse",
+                fontSize: "0.82rem",
+              }}
+            >
+              <thead>
+                <tr>
+                  {[
+                    "Code",
+                    "Discount",
+                    "Usage",
+                    "Redemptions",
+                    "Total discount",
+                    "Status",
+                    "Actions",
+                  ].map((x) => (
+                    <th
+                      key={x}
+                      style={{
+                        textAlign: "left",
+                        padding: 9,
+                        borderBottom: "1px solid #ddd",
+                      }}
+                    >
+                      {x}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {coupons.map((c) => (
+                  <tr key={c.id}>
+                    <td style={{ padding: 9, borderBottom: "1px solid #eee" }}>
+                      <strong>{c.code}</strong>
+                      <div style={{ color: "#888" }}>{c.description}</div>
+                    </td>
+                    <td style={{ padding: 9, borderBottom: "1px solid #eee" }}>
+                      {c.discount_type === "percentage"
+                        ? `${c.discount_value}%`
+                        : `₹${c.discount_value}`}
+                    </td>
+                    <td style={{ padding: 9, borderBottom: "1px solid #eee" }}>
+                      {c.usage_count}
+                      {c.usage_limit == null ? " / ∞" : ` / ${c.usage_limit}`}
+                    </td>
+                    <td style={{ padding: 9, borderBottom: "1px solid #eee" }}>
+                      {c.redemption_count}
+                    </td>
+                    <td style={{ padding: 9, borderBottom: "1px solid #eee" }}>
+                      ₹{Number(c.total_discount || 0).toLocaleString("en-IN")}
+                    </td>
+                    <td style={{ padding: 9, borderBottom: "1px solid #eee" }}>
+                      {c.is_active ? "Active" : "Inactive"}
+                    </td>
+                    <td
+                      style={{
+                        padding: 9,
+                        borderBottom: "1px solid #eee",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      <button
+                        onClick={() => edit(c)}
+                        style={secondaryButtonStyle}
+                      >
+                        Edit
+                      </button>{" "}
+                      <button
+                        onClick={() => status(c)}
+                        style={secondaryButtonStyle}
+                      >
+                        {c.is_active ? "Deactivate" : "Activate"}
+                      </button>{" "}
+                      <button
+                        onClick={() => showHistory(c)}
+                        style={secondaryButtonStyle}
+                      >
+                        History
+                      </button>{" "}
+                      <button
+                        onClick={() => remove(c)}
+                        style={dangerButtonStyle}
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+      <section
+        style={{
+          background: "#fff",
+          border: "1px solid #e2dacd",
+          borderRadius: 10,
+          padding: 24,
+        }}
+      >
+        <h3 style={{ marginTop: 0, fontFamily: "serif", fontWeight: "normal" }}>
+          Assign coupon to a customer
+        </h3>
+        <label style={{ display: "block", maxWidth: 420 }}>
+          Choose coupon
+          <select
+            value={selectedCoupon?.id || ""}
+            onChange={(e) => {
+              const c = coupons.find((x) => String(x.id) === e.target.value);
+              setSelectedCoupon(c || null);
+              loadAssignments(c || null);
+            }}
+            style={{ ...inputStyle, marginTop: 5 }}
+          >
+            <option value="">Select coupon</option>
+            {coupons.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.code}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label style={{ display: "block", maxWidth: 420, marginTop: 12 }}>
+          Search customer by name, email or phone
+          <input
+            value={customerQuery}
+            onChange={(e) => searchCustomers(e.target.value)}
+            style={{ ...inputStyle, marginTop: 5 }}
+            placeholder="Type at least 2 characters"
+          />
+        </label>
+        {customers.map((c) => (
+          <div
+            key={c.customer_id}
+            style={{
+              display: "flex",
+              gap: 10,
+              alignItems: "center",
+              padding: "9px 0",
+              borderBottom: "1px solid #eee",
+              fontSize: "0.82rem",
+            }}
+          >
+            <span style={{ flex: 1 }}>
+              {c.customer_name} · {c.customer_email || c.customer_phone}
+            </span>
+            <button
+              disabled={!selectedCoupon}
+              onClick={() => assign(c)}
+              style={secondaryButtonStyle}
+            >
+              Assign
+            </button>
+          </div>
+        ))}
+        {assignments.length > 0 && (
+          <div style={{ marginTop: 18 }}>
+            <strong>Currently assigned customers</strong>
+            {assignments.map((c) => (
+              <div
+                key={c.customer_id}
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  alignItems: "center",
+                  padding: "9px 0",
+                  borderBottom: "1px solid #eee",
+                  fontSize: "0.82rem",
+                }}
+              >
+                <span style={{ flex: 1 }}>
+                  {c.customer_name || c.customer_id} ·{" "}
+                  {c.customer_email || c.customer_phone || ""}
+                </span>
+                <button
+                  onClick={() => revoke(c.customer_id)}
+                  style={dangerButtonStyle}
+                >
+                  Revoke
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+      {selectedCoupon && (
+        <section
+          style={{
+            background: "#fff",
+            border: "1px solid #e2dacd",
+            borderRadius: 10,
+            padding: 24,
+          }}
+        >
+          <h3 style={{ marginTop: 0 }}>
+            Redemption history — {selectedCoupon.code}
+          </h3>
+          {redemptions.length ? (
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", fontSize: "0.82rem" }}>
+                <thead>
+                  <tr>
+                    <th align="left">Customer</th>
+                    <th align="left">Order</th>
+                    <th align="left">Discount</th>
+                    <th align="left">Status</th>
+                    <th align="left">Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {redemptions.map((r) => (
+                    <tr key={r.id}>
+                      <td>
+                        {r.customer_name || r.customer_id}
+                        <div>{r.customer_email}</div>
+                      </td>
+                      <td>#{r.order_id || "—"}</td>
+                      <td>
+                        ₹{Number(r.discount_amount).toLocaleString("en-IN")}
+                      </td>
+                      <td>{r.status}</td>
+                      <td>{new Date(r.redeemed_at).toLocaleString("en-IN")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p>No redemptions yet.</p>
+          )}
+        </section>
+      )}
+    </div>
+  );
 }
 
 // ============================================================
