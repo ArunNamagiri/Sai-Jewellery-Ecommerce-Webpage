@@ -9,6 +9,8 @@ import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import Shop from "./pages/Shop";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import PaymentResult from "./pages/PaymentResult";
 import Contact from "./pages/Contact";
 import Orders from "./pages/Orders";
 import "./redesign.css";
@@ -61,41 +63,16 @@ function Sidebar({ open, close }) {
   );
 }
 
-// Cashfree sends the customer back to /?payment_order_id=... after paying.
-// The result is always confirmed with the server, never trusted from the URL.
+// Older payment links returned to /?payment_order_id=... — forward them to the result page.
 function PaymentReturn() {
-  const { session } = useAuth();
-  const cart = useCart();
-  const toast = useToast();
   const nav = useNavigate();
   const loc = useLocation();
-
   useEffect(() => {
     const orderId = new URLSearchParams(loc.search).get("payment_order_id");
-    if (!orderId || !session?.access_token) return;
-    let active = true;
-    fetch(`${API_URL}/api/payments/cashfree/status/${encodeURIComponent(orderId)}`, {
-      headers: { Authorization: `Bearer ${session.access_token}` },
-    })
-      .then(async (r) => {
-        const d = await r.json();
-        if (!r.ok || !d.success) throw new Error(d.message || "Unable to verify payment.");
-        if (!active) return;
-        if (d.payment_status === "paid") {
-          cart.clear();
-          toast(`Payment received for order #${orderId}. Thank you for shopping with Sai Jewellery.`);
-        } else {
-          toast(`Payment status for order #${orderId}: ${d.payment_status}.`, "warn");
-        }
-        nav("/orders", { replace: true });
-      })
-      .catch((e) => active && toast(e.message, "bad"));
-    return () => {
-      active = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loc.search, session?.access_token]);
-
+    if (orderId && loc.pathname !== "/payment/result") {
+      nav(`/payment/result?payment_order_id=${encodeURIComponent(orderId)}`, { replace: true });
+    }
+  }, [loc.pathname, loc.search, nav]);
   return null;
 }
 
@@ -119,6 +96,8 @@ function Layout() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/payment/result" element={<PaymentResult />} />
             <Route path="/orders" element={<Orders />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<Navigate to="/" replace />} />

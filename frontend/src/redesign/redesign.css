@@ -421,3 +421,15 @@
 .modal-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .modal-title, .modal .muted { overflow-wrap: anywhere; }
 @media (max-width: 960px) { .modal-grid { grid-template-columns: minmax(0, 1fr); } }
+/* ---------- checkout + payment result ---------- */
+.co-items { display: grid; gap: 12px; }
+.co-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; }
+.co-item.off { opacity: .7; }
+.co-item .cline-img { width: 64px; height: 64px; }
+.sum-row.total { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; font-size: 17px; }
+.summary .payment-submit { margin-top: 12px; }
+.pay-result { max-width: 520px; margin: 40px auto; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.pay-icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; background: rgba(184,149,88,.14); color: var(--gold-d, #9a7840); }
+.pay-result.ok .pay-icon { background: #dcfce7; color: #16803c; }
+.pay-result.bad .pay-icon { background: #fef2f2; color: #b91c1c; }
+.pay-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
