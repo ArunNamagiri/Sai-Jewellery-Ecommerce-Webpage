@@ -407,7 +407,7 @@
 /* ---------- mobile overflow fixes ---------- */
 @media (max-width: 800px) {
   .sx-app { width: 100%; overflow-x: clip; }
-  .sx-main { padding: 76px 16px 48px; }
+  #root .sx-app > .sx-main { padding: 76px 16px 48px !important; width: auto !important; margin: 0 !important; }
   .sx-page, .sx-page > *, .home-grid, .home-copy, .page-head, .panel, .tile, .rate-card, .login-card, .contact-grid > * { min-width: 0; max-width: 100%; }
   .home-grid, .contact-grid, .panels, .tiles, .rate-grid, .rate-grid.two, .stats, .cart-grid, .modal-grid { grid-template-columns: minmax(0, 1fr); }
   .home h1, .page-head h2, .lead, .panel, .tile, .login-card { overflow-wrap: anywhere; }
