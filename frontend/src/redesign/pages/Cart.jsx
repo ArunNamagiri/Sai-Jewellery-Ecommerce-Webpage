@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { parsePhoneNumberFromString } from "libphonenumber-js";
 import { useAuth } from "../useAuth";
 import { useCart } from "../cart";
 import { useToast } from "../toast";
 import { API_URL, inr, useProducts } from "../hooks";
 import PhoneField from "../PhoneField";
+
 const loadCashfree = () =>
   new Promise((resolve, reject) => {
     if (window.Cashfree) return resolve();
@@ -31,18 +33,13 @@ export default function Cart() {
   const [paymentMethod, setPaymentMethod] = useState("online");
 
   useEffect(() => {
-    if (products.length) cart.sync(products);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [products]);
-
-  useEffect(() => {
-    setAppliedCoupon(null);
-  }, [cart.items]);
-
-  useEffect(() => {
     if (user) {
-      setName((n) => n || user.name);
-      setPhone((p) => p || user.phone);
+      setName((n) => n || user.name || "");
+
+      const savedPhone = String(user.phone || "").trim();
+      const parsed = parsePhoneNumberFromString(savedPhone);
+
+      setPhone((current) => current || (parsed?.isValid() ? parsed.number : ""));
     }
   }, [user]);
 
@@ -50,19 +47,36 @@ export default function Cart() {
   const canCheckout = cart.items.length > 0 && unavailable.length === 0;
 
   const validate = () => {
-    if (name.trim().length < 2) return "Please enter your name.";
-    if (!/^\+?[0-9][0-9\s-]{8,19}$/.test(phone.trim())) return "Please enter a valid mobile number.";
-    if (!canCheckout) return "Remove unavailable items before checkout.";
+    if (name.trim().length < 2) {
+      return "Please enter your name.";
+    }
+
+    const parsedPhone = parsePhoneNumberFromString(phone.trim());
+
+    if (!parsedPhone || !parsedPhone.isValid()) {
+      return "Please enter a valid mobile number.";
+    }
+
+    if (!canCheckout) {
+      return "Remove unavailable items before checkout.";
+    }
+
     return "";
   };
 
-  const body = () =>
-    JSON.stringify({
+  const body = () => {
+    const parsedPhone = parsePhoneNumberFromString(phone.trim());
+
+    return JSON.stringify({
       name: name.trim(),
-      phone: phone.trim(),
-      items: cart.items.map((i) => ({ product_id: i.id, quantity: i.qty })),
+      phone: parsedPhone?.number || "",
+      items: cart.items.map((i) => ({
+        product_id: i.id,
+        quantity: i.qty,
+      })),
       coupon_code: appliedCoupon?.code || null,
     });
+  };
 
   const applyCoupon = async () => {
     if (!session?.access_token) return setError("Please sign in to apply a coupon.");

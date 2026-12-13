@@ -48,6 +48,7 @@ function Card({ p, onOpen, onAdd, onOrderNow, inCart }) {
           <b>{`\u20B9${inr(p.calculated_price, 0)}`}</b>
           <span className="muted small">live rate price</span>
         </div>
+        {inCart > 0 && <p className="small" style={{ color: "var(--gold-d)", fontWeight: 600, margin: "-4px 0 10px" }}>In your cart: {inCart}</p>}
         <div className="pcard-actions">
           <button className="sx-btn ghost" onClick={(event) => onOpen(p, event)}>Details</button>
           {buyable ? (
@@ -283,7 +284,7 @@ export default function Shop() {
       <div className="pgrid">
         {shown.map((p, i) => (
           <div key={p.id} className="rise" style={{ "--d": `${Math.min(i, 8) * 60}ms` }}>
-            <Card p={p} onOpen={openDetails} onAdd={add} onOrderNow={orderNow} inCart={cart.has(p.id)} />
+            <Card p={p} onOpen={openDetails} onAdd={add} onOrderNow={orderNow} inCart={cart.qtyOf(p.id)} />
           </div>
         ))}
       </div>

@@ -6,6 +6,10 @@ import {
   parsePhoneNumberFromString,
 } from "libphonenumber-js";
 
+function getMaxLength(iso) {
+  return iso === "IN" ? 10 : 15;
+}
+
 const DEFAULT_COUNTRY = "IN";
 
 const displayNames = new Intl.DisplayNames(["en"], {
@@ -21,11 +25,24 @@ const COUNTRIES = getCountries()
   .sort((a, b) => a.name.localeCompare(b.name));
 
 function parseValue(value) {
-  if (!value) {
-    return { country: DEFAULT_COUNTRY, national: "" };
+  if (!value || !String(value).trim()) {
+    return {
+      country: DEFAULT_COUNTRY,
+      national: "",
+    };
   }
 
-  const phone = parsePhoneNumberFromString(String(value));
+  const raw = String(value).trim();
+
+  // Handle an empty Indian country code (+91 or 91)
+  if (raw === "+91" || raw === "91") {
+    return {
+      country: "IN",
+      national: "",
+    };
+  }
+
+  const phone = parsePhoneNumberFromString(raw);
 
   if (phone) {
     return {
@@ -36,7 +53,7 @@ function parseValue(value) {
 
   return {
     country: DEFAULT_COUNTRY,
-    national: String(value).replace(/\D/g, ""),
+    national: raw.replace(/\D/g, "").slice(0, 10),
   };
 }
 
@@ -90,7 +107,8 @@ export default function PhoneField({ value = "", onChange }) {
     const selectedCountry = COUNTRIES.find((c) => c.iso === iso);
     if (!selectedCountry) return;
 
-    const national = raw.replace(/\D/g, "").slice(0, 15);
+    const maxLength = getMaxLength(iso);
+    const national = raw.replace(/\D/g, "").slice(0, maxLength);
 
     setState({ country: iso, national });
 
@@ -355,7 +373,7 @@ export default function PhoneField({ value = "", onChange }) {
           onChange={(e) => update(state.country, e.target.value)}
           inputMode="numeric"
           autoComplete="tel-national"
-          maxLength={15}
+          maxLength={getMaxLength(state.country)}
           placeholder={state.country === "IN" ? "98765 43210" : "Mobile number"}
           aria-label="Mobile number"
         />

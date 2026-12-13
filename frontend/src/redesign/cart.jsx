@@ -73,9 +73,10 @@ export function CartProvider({ children }) {
   const count = items.reduce((n, i) => n + i.qty, 0);
   const subtotal = useMemo(() => items.reduce((n, i) => n + i.price * i.qty, 0), [items]);
   const has = useCallback((id) => items.some((i) => i.id === id), [items]);
+  const qtyOf = useCallback((id) => items.find((i) => i.id === id)?.qty || 0, [items]);
 
   return (
-    <CartContext.Provider value={{ items, add, setQty, remove, clear, sync, count, subtotal, has }}>
+    <CartContext.Provider value={{ items, add, setQty, remove, clear, sync, count, subtotal, has, qtyOf }}>
       {children}
     </CartContext.Provider>
   );
