@@ -2309,7 +2309,7 @@ app.post("/api/payments/cashfree/create-order", requireCustomerAuth, async (req,
         if (!backendPublicUrl && config.mode === "production") {
             throw new Error("Set BACKEND_PUBLIC_URL to your public HTTPS backend URL before enabling live payments.");
         }
-        const orderMeta = { return_url: `${frontendUrl}/?payment_order_id=${orderId}` };
+        const orderMeta = { return_url: `${frontendUrl}/payment/result?payment_order_id=${orderId}` };
         if (backendPublicUrl) orderMeta.notify_url = `${backendPublicUrl}/api/payments/cashfree/webhook`;
         const cfOrder = await createCashfreeOrder({
             order_id: `SAI_${orderId}_${Date.now()}`,
