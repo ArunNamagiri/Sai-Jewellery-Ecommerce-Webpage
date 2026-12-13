@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { createPortal } from "react-dom";
 import { useProducts, productImages, isPurchasable, isCustomOrder, inr } from "../hooks";
 import { useCart } from "../cart";
 import { useToast } from "../toast";
@@ -289,7 +290,13 @@ export default function Shop() {
         ))}
       </div>
 
-      {open && <Modal p={open.product} anchorRect={open.rect} onClose={() => setOpen(null)} onAdd={add} onOrderNow={orderNow} />}
+      {open &&
+        createPortal(
+          <div className="sx-app sx-portal">
+            <Modal p={open.product} anchorRect={open.rect} onClose={() => setOpen(null)} onAdd={add} onOrderNow={orderNow} />
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

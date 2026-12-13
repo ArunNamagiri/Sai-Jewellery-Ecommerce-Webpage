@@ -414,3 +414,10 @@
   .sx-btn { max-width: 100%; white-space: normal; text-align: center; }
   .row { flex-wrap: wrap; }
 }
+
+/* ---------- product details modal ---------- */
+.sx-app.sx-portal { display: contents; min-height: 0; background: none; }
+.modal { overflow-x: hidden; }
+.modal-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.modal-title, .modal .muted { overflow-wrap: anywhere; }
+@media (max-width: 960px) { .modal-grid { grid-template-columns: minmax(0, 1fr); } }
