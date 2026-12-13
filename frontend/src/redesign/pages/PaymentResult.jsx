@@ -38,6 +38,7 @@ export default function PaymentResult() {
           return setState("paid");
         }
         if (d.payment_status === "failed") return setState("failed");
+        if (d.payment_status === "unpaid") return setState("cod");
         if (n + 1 < MAX_CHECKS) timer = setTimeout(() => check(n + 1), WAIT_MS);
         else setState("pending");
       } catch (e) {
@@ -80,6 +81,13 @@ export default function PaymentResult() {
         <Link className="sx-btn" to="/orders">View my orders</Link>
         <Link className="sx-btn ghost" to="/shop">Continue shopping</Link>
       </>, "ok");
+  }
+  if (state === "cod") {
+    return card("🧾", "Order placed, payment pending", "No online payment was taken. Please pay at the store or on delivery. The store will confirm your order.",
+      <>
+        <Link className="sx-btn" to="/orders">View my orders</Link>
+        <Link className="sx-btn ghost" to="/shop">Continue shopping</Link>
+      </>);
   }
   if (state === "failed") {
     return card("✕", "Payment was not completed", "No money was taken for this attempt, or any amount debited will be refunded by your bank. Your cart is still saved.",

@@ -2124,6 +2124,31 @@ function cashfreeHeaders(config) {
     };
 }
 
+// Payment modes shown on Cashfree's page. Cash on Delivery is deliberately NOT here:
+// the store has its own "Pay at store / COD" option, and Cashfree records a COD
+// choice as a SUCCESS payment, which would wrongly mark the order as paid.
+const CASHFREE_ALLOWED_METHODS =
+    process.env.CASHFREE_PAYMENT_METHODS || "cc,dc,ccc,ppc,nb,upi,app,paylater,cardlessemi,dcemi,ccemi";
+
+// Safety net: never treat a Cash on Delivery "payment" as money received.
+function isCashfreeCodPayment(payment) {
+    if (!payment) return false;
+    const text = [
+        payment.payment_group,
+        payment.payment_method ? Object.keys(payment.payment_method).join(" ") : "",
+    ].join(" ").toLowerCase();
+    return /(^|[^a-z])cod([^a-z]|$)|cash[_ ]?on[_ ]?delivery/.test(text);
+}
+
+async function markCashfreeOrderCod(orderId) {
+    await pool.query(
+        `UPDATE customer_orders
+         SET payment_status = 'unpaid', status = 'requested', updated_at = CURRENT_TIMESTAMP
+         WHERE id = $1 AND payment_status <> 'paid'`,
+        [orderId]
+    );
+}
+
 async function createCashfreeOrder(payload, config) {
     const response = await axios.post(`${config.baseUrl}/orders`, payload, {
         headers: cashfreeHeaders(config), timeout: 15000,
@@ -2309,7 +2334,10 @@ app.post("/api/payments/cashfree/create-order", requireCustomerAuth, async (req,
         if (!backendPublicUrl && config.mode === "production") {
             throw new Error("Set BACKEND_PUBLIC_URL to your public HTTPS backend URL before enabling live payments.");
         }
-        const orderMeta = { return_url: `${frontendUrl}/payment/result?payment_order_id=${orderId}` };
+        const orderMeta = {
+            return_url: `${frontendUrl}/payment/result?payment_order_id=${orderId}`,
+            payment_methods: CASHFREE_ALLOWED_METHODS,
+        };
         if (backendPublicUrl) orderMeta.notify_url = `${backendPublicUrl}/api/payments/cashfree/webhook`;
         const cfOrder = await createCashfreeOrder({
             order_id: `SAI_${orderId}_${Date.now()}`,
@@ -2381,7 +2409,10 @@ app.post("/api/payments/cashfree/webhook", async (req, res) => {
         const cfOrderId = event.data?.order?.order_id;
         const payment = event.data?.payment || {};
         const paymentStatus = payment.payment_status;
-        if (cfOrderId && paymentStatus === "SUCCESS") {
+        if (cfOrderId && paymentStatus === "SUCCESS" && isCashfreeCodPayment(payment)) {
+            const found = await pool.query(`SELECT id FROM customer_orders WHERE cashfree_order_id = $1`, [cfOrderId]);
+            if (found.rows[0]) await markCashfreeOrderCod(found.rows[0].id);
+        } else if (cfOrderId && paymentStatus === "SUCCESS") {
             const found = await pool.query(`SELECT id FROM customer_orders WHERE cashfree_order_id = $1`, [cfOrderId]);
             if (found.rows[0]) {
                 await markCashfreeOrderPaid(found.rows[0].id, payment.cf_payment_id);
@@ -2417,9 +2448,13 @@ app.get("/api/payments/cashfree/status/:orderId", requireCustomerAuth, async (re
                 headers: cashfreeHeaders(config), timeout: 15000,
             });
             const payments = Array.isArray(response.data) ? response.data : [];
-            const successful = payments.find(p => p.payment_status === "SUCCESS");
+            const successful = payments.find(p => p.payment_status === "SUCCESS" && !isCashfreeCodPayment(p));
+            const codChosen = payments.find(p => p.payment_status === "SUCCESS" && isCashfreeCodPayment(p));
             const failed = payments.find(p => ["FAILED", "USER_DROPPED"].includes(p.payment_status));
-            if (successful) {
+            if (codChosen && !successful) {
+                await markCashfreeOrderCod(orderId);
+                order.payment_status = "unpaid";
+            } else if (successful) {
                 await markCashfreeOrderPaid(orderId, successful.cf_payment_id);
                 await pool.query("UPDATE coupon_redemptions SET status='redeemed' WHERE order_id=$1 AND status='reserved'", [orderId]);
                 order.payment_status = "paid";

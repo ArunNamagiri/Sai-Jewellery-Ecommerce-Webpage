@@ -34,10 +34,12 @@ function parseValue(value) {
 
   const raw = String(value).trim();
 
-  // Handle an empty Indian country code (+91 or 91)
-  if (raw === "+91" || raw === "91") {
+  // A value that is only a country calling code (+91, 91, "+91 ", (91)...)
+  // means "no number entered yet". Show an empty box, never the code itself.
+  const onlyDigits = raw.replace(/\D/g, "");
+  if (onlyDigits && onlyDigits === String(getCountryCallingCode(DEFAULT_COUNTRY))) {
     return {
-      country: "IN",
+      country: DEFAULT_COUNTRY,
       national: "",
     };
   }
@@ -51,9 +53,17 @@ function parseValue(value) {
     };
   }
 
+  // The library could not parse a partial number. Drop the country code
+  // (e.g. "+91") instead of treating it as digits the user typed.
+  let digits = raw.replace(/\D/g, "");
+  const dial = String(getCountryCallingCode(DEFAULT_COUNTRY));
+  if (raw.startsWith("+") && digits.startsWith(dial)) {
+    digits = digits.slice(dial.length);
+  }
+
   return {
     country: DEFAULT_COUNTRY,
-    national: raw.replace(/\D/g, "").slice(0, 10),
+    national: digits.slice(0, 10),
   };
 }
 
@@ -76,6 +86,15 @@ export default function PhoneField({ value = "", onChange }) {
     const incoming = parseValue(value);
 
     setState((current) => {
+      // If the parent is only echoing back what this field just reported,
+      // keep what the user typed. Re-parsing it can mangle partial numbers.
+      const mine = current.national
+        ? `+${getCountryCallingCode(current.country)}${current.national}`
+        : "";
+      if (String(value || "") === mine) {
+        return current;
+      }
+
       if (
         current.country === incoming.country &&
         current.national === incoming.national
