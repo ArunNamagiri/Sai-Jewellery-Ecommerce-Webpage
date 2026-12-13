@@ -41,7 +41,7 @@
 .sx-scrim { display: none; }
 
 /* ---------- main ---------- */
-.sx-main { flex: 1; min-width: 0; padding: 40px clamp(18px, 4vw, 56px) 60px; position: relative; overflow: hidden; }
+.sx-main { flex: 1; min-width: 0; padding: 40px clamp(18px, 4vw, 56px) 60px; position: relative; overflow: clip; }
 .sx-page { animation: pageIn .55s cubic-bezier(.2, .8, .2, 1) both; max-width: 1180px; margin: 0 auto; }
 .eyebrow { margin: 0 0 8px; font-size: 12px; letter-spacing: .22em; color: var(--gold); }
 .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
@@ -401,4 +401,16 @@
   background: #FFFFFF !important;
   color: #2C2926 !important;
   border: 1px solid #DFD2BC !important;
+}
+
+
+/* ---------- mobile overflow fixes ---------- */
+@media (max-width: 800px) {
+  .sx-app { width: 100%; overflow-x: clip; }
+  .sx-main { padding: 76px 16px 48px; }
+  .sx-page, .sx-page > *, .home-grid, .home-copy, .page-head, .panel, .tile, .rate-card, .login-card, .contact-grid > * { min-width: 0; max-width: 100%; }
+  .home-grid, .contact-grid, .panels, .tiles, .rate-grid, .rate-grid.two, .stats, .cart-grid, .modal-grid { grid-template-columns: minmax(0, 1fr); }
+  .home h1, .page-head h2, .lead, .panel, .tile, .login-card { overflow-wrap: anywhere; }
+  .sx-btn { max-width: 100%; white-space: normal; text-align: center; }
+  .row { flex-wrap: wrap; }
 }
