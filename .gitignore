@@ -1,7 +1,19 @@
+# Dependencies
 node_modules/
+frontend/node_modules/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Backend uploads
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# Build output
+dist/
+frontend/dist/
+
+# Logs
 *.log
