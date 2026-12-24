@@ -1,4 +1,8 @@
+
 {
+  "scripts": {
+    "build": "npm --prefix frontend ci --no-audit --no-fund && npm --prefix frontend run build"
+  },
   "dependencies": {
     "react-router-dom": "^7.18.3"
   }
